@@ -23,6 +23,7 @@ import {
   Handshake,
   Coffee,
   Cpu,
+  Lock,
   Settings,
 } from "lucide-react";
 
@@ -109,6 +110,9 @@ function FadeIn({ children, delay = 0, className }: { children: React.ReactNode;
     </motion.div>
   );
 }
+
+// Inscriptions complètes pour cette édition : passer à true pour rouvrir le formulaire.
+const REGISTRATIONS_OPEN = false;
 
 /* ─────────────────────────────────────────────────────────
    Données
@@ -222,7 +226,7 @@ function Header() {
           onClick={() => scrollToId("inscription", "header")}
           className="inline-flex items-center gap-1.5 bg-cta text-white text-sm font-bold px-4 py-2.5 rounded-lg hover:bg-cta-hover transition-colors cursor-pointer shrink-0"
         >
-          Inscription <ArrowRight size={14} aria-hidden="true" />
+          {REGISTRATIONS_OPEN ? "Inscription" : "Complet"} <ArrowRight size={14} aria-hidden="true" />
         </button>
       </div>
     </header>
@@ -270,7 +274,7 @@ function Hero() {
             onClick={() => scrollToId("inscription", "hero")}
             className="inline-flex items-center gap-2 bg-white text-cta font-bold px-7 py-4 rounded-xl hover:bg-blue-50 transition-colors duration-200 cursor-pointer shadow-lg"
           >
-            Je réserve ma place <ArrowRight size={18} aria-hidden="true" />
+            {REGISTRATIONS_OPEN ? "Je réserve ma place" : "Inscriptions complètes"} <ArrowRight size={18} aria-hidden="true" />
           </button>
         </FadeIn>
       </div>
@@ -309,6 +313,36 @@ function RegistrationForm({
 }) {
   const fieldClass =
     "w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-white text-primary text-sm placeholder:text-slate-400 focus:border-cta focus:ring-1 focus:ring-cta outline-none";
+
+  if (!REGISTRATIONS_OPEN) {
+    return (
+      <div id={id} className="bg-white rounded-2xl border border-slate-200 shadow-xl p-6 sm:p-7 text-center">
+        <h3 className="text-base font-bold text-primary mb-3">Sage Africa Tour Casablanca 2026</h3>
+        <div className="space-y-1.5 text-sm text-secondary mb-5">
+          <p className="flex items-center justify-center gap-2">
+            <Calendar size={14} className="text-cta shrink-0" aria-hidden="true" /> Mardi 08 décembre 2026
+          </p>
+          <p className="flex items-center justify-center gap-2">
+            <MapPin size={14} className="text-cta shrink-0" aria-hidden="true" /> Le Carré d&apos;Or, Casablanca
+          </p>
+        </div>
+        <span className="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center mx-auto mb-4">
+          <Lock size={20} className="text-secondary" aria-hidden="true" />
+        </span>
+        <p className="font-bold text-primary mb-2">Inscriptions complètes</p>
+        <p className="text-sm text-secondary leading-relaxed mb-5">
+          Toutes les places pour cette édition ont été attribuées. Contactez-nous pour être informé·e des prochaines dates ou d&apos;une
+          éventuelle place disponible.
+        </p>
+        <a
+          href="mailto:info@thales.ma"
+          className="inline-flex items-center gap-2 bg-cta text-white font-bold px-6 py-3 rounded-xl hover:bg-cta-hover transition-colors"
+        >
+          <Mail size={16} aria-hidden="true" /> Nous contacter
+        </a>
+      </div>
+    );
+  }
 
   return (
     <div id={id} className="bg-white rounded-2xl border border-slate-200 shadow-xl p-6 sm:p-7">
@@ -510,7 +544,9 @@ function IntroSection(props: {
             <p className="text-sm text-secondary leading-relaxed mb-2">
               Pour qui ? Dirigeants, DAF, DSI, DRH et experts comptables, que vous soyez déjà client Sage ou non.
             </p>
-            <p className="text-sm font-bold text-primary">Inscrivez-vous dès maintenant, les places sont limitées !</p>
+            <p className="text-sm font-bold text-primary">
+              {REGISTRATIONS_OPEN ? "Inscrivez-vous dès maintenant, les places sont limitées !" : "Les inscriptions pour cette édition sont complètes."}
+            </p>
           </FadeIn>
 
           <FadeIn delay={0.1}>
@@ -761,12 +797,14 @@ function LocalisationSection() {
         </FadeIn>
 
         <div className="mt-10">
-          <p className="text-secondary mb-4">Inscrivez-vous pour réserver votre place. À très vite !</p>
+          <p className="text-secondary mb-4">
+            {REGISTRATIONS_OPEN ? "Inscrivez-vous pour réserver votre place. À très vite !" : "Les inscriptions pour cette édition sont complètes."}
+          </p>
           <button
             onClick={() => scrollToId("inscription", "lieu")}
             className="inline-flex items-center gap-2 bg-cta text-white font-bold px-6 py-3.5 rounded-xl hover:bg-cta-hover transition-colors cursor-pointer"
           >
-            Inscription <ArrowRight size={16} aria-hidden="true" />
+            {REGISTRATIONS_OPEN ? "Inscription" : "Complet"} <ArrowRight size={16} aria-hidden="true" />
           </button>
         </div>
       </div>
@@ -897,7 +935,7 @@ function MobileStickyBar() {
         onClick={() => scrollToId("inscription", "sticky-mobile")}
         className="w-full inline-flex items-center justify-center gap-2 bg-cta text-white font-bold py-3 rounded-xl cursor-pointer"
       >
-        Je réserve ma place
+        {REGISTRATIONS_OPEN ? "Je réserve ma place" : "Inscriptions complètes"}
       </button>
     </div>
   );
