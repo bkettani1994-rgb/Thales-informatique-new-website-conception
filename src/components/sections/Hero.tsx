@@ -35,6 +35,7 @@ export default function Hero() {
   const cubesRef  = useRef<HTMLDivElement>(null);
   const nodesRef  = useRef<HTMLDivElement>(null);
   const particlesRef = useRef<HTMLDivElement>(null);
+  const confettiRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     // Floating cubes
@@ -91,6 +92,46 @@ export default function Hero() {
         pc.appendChild(el);
       }
     }
+
+    // Confetti burst (une seule fois, pour célébrer le trophée)
+    // Génération différée + groupée (DocumentFragment) pour ne pas bloquer le thread principal au chargement.
+    const cfc = confettiRef.current;
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let cleanupTimer: ReturnType<typeof setTimeout> | undefined;
+
+    const spawnTimer = setTimeout(() => {
+      if (!cfc || prefersReducedMotion) return;
+      const colors = ["#FBBF24", "#F59E0B", "#FFFFFF", "#38BDF8", "#0369A1"];
+      const fragment = document.createDocumentFragment();
+      for (let i = 0; i < 45; i++) {
+        const el = document.createElement("div");
+        const w = Math.random() * 4 + 5;
+        const h = w * (Math.random() * 0.8 + 1.4);
+        const drift = (Math.random() - 0.5) * 260;
+        const duration = Math.random() * 1.8 + 2.8;
+        const delay = Math.random() * 1.4;
+        el.style.cssText = `
+          position:absolute;
+          left:${Math.random() * 100}%;
+          top:-5%;
+          width:${w}px;height:${h}px;
+          background:${colors[Math.floor(Math.random() * colors.length)]};
+          border-radius:1px;
+          --confetti-drift:${drift}px;
+          animation:confettiFall ${duration}s ease-in ${delay}s forwards;
+        `;
+        fragment.appendChild(el);
+      }
+      cfc.appendChild(fragment);
+      cleanupTimer = setTimeout(() => {
+        if (cfc) cfc.innerHTML = "";
+      }, 6000);
+    }, 400);
+
+    return () => {
+      clearTimeout(spawnTimer);
+      clearTimeout(cleanupTimer);
+    };
   }, []);
 
   return (
@@ -154,6 +195,9 @@ export default function Hero() {
       <div ref={cubesRef}    className="absolute inset-0 z-[2] pointer-events-none overflow-hidden" />
       <div ref={nodesRef}    className="absolute inset-0 z-[2] pointer-events-none" />
       <div ref={particlesRef} className="absolute inset-0 z-[3] pointer-events-none overflow-hidden" />
+
+      {/* Confettis de célébration (une seule fois à l'ouverture, pour le trophée) */}
+      <div ref={confettiRef} aria-hidden="true" className="absolute inset-0 z-[15] pointer-events-none overflow-hidden" />
 
       {/* ── Floating stat cards (desktop) ── */}
       {floatingStats.map((s) => (

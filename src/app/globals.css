@@ -139,6 +139,13 @@ body {
   100% { opacity: 0; transform: translateY(-100vh) scale(1); }
 }
 
+@keyframes confettiFall {
+  0%   { opacity: 0; transform: translateY(-10vh) translateX(0) rotate(0deg); }
+  10%  { opacity: 1; }
+  85%  { opacity: 1; }
+  100% { opacity: 0; transform: translateY(85vh) translateX(var(--confetti-drift, 0px)) rotate(640deg); }
+}
+
 /* Bandeau d'annonce — rayures diagonales animées (urgence) */
 @keyframes announceStripes {
   0% { background-position: 0 0; }
