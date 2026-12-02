@@ -96,11 +96,15 @@ export default function Hero() {
   return (
     <section className="relative isolate min-h-screen overflow-hidden flex items-center justify-center" style={{ background: "#060E1E" }}>
 
-      {/* Bannière Africa Partner of the Year en arrière-plan (desktop uniquement — background-image pour ne pas être téléchargée sur mobile) */}
+      {/* Bannière Africa Partner of the Year — badge confiné au coin (desktop uniquement — background-image pour ne pas être téléchargée sur mobile) */}
       <div
         aria-hidden="true"
-        className="hidden lg:block absolute inset-0 -z-10 bg-cover bg-center"
-        style={{ backgroundImage: "url('https://res.cloudinary.com/dmutnjgp8/image/upload/v1796205569/Thales_Informatique_Africa_Partner_of_the_Year_lnvlql.webp')" }}
+        className="hidden lg:block absolute bottom-[-80px] right-[-60px] -z-10 w-[520px] h-[520px] bg-contain bg-no-repeat bg-center opacity-80"
+        style={{
+          backgroundImage: "url('https://res.cloudinary.com/dmutnjgp8/image/upload/v1796205569/Thales_Informatique_Africa_Partner_of_the_Year_lnvlql.webp')",
+          maskImage: "radial-gradient(circle at center, black 45%, transparent 75%)",
+          WebkitMaskImage: "radial-gradient(circle at center, black 45%, transparent 75%)",
+        }}
       />
 
       {/* ── CSS 3D animated background ── */}
