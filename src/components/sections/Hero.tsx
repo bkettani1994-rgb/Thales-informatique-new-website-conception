@@ -96,15 +96,11 @@ export default function Hero() {
   return (
     <section className="relative isolate min-h-screen overflow-hidden flex items-center justify-center" style={{ background: "#060E1E" }}>
 
-      {/* Bannière Africa Partner of the Year — badge confiné au coin (desktop uniquement — background-image pour ne pas être téléchargée sur mobile) */}
+      {/* Bannière Africa Partner of the Year en arrière-plan (desktop uniquement — background-image pour ne pas être téléchargée sur mobile) */}
       <div
         aria-hidden="true"
-        className="hidden lg:block absolute bottom-[-80px] right-[-60px] -z-10 w-[520px] h-[520px] bg-contain bg-no-repeat bg-center opacity-80"
-        style={{
-          backgroundImage: "url('https://res.cloudinary.com/dmutnjgp8/image/upload/v1796205569/Thales_Informatique_Africa_Partner_of_the_Year_lnvlql.webp')",
-          maskImage: "radial-gradient(circle at center, black 45%, transparent 75%)",
-          WebkitMaskImage: "radial-gradient(circle at center, black 45%, transparent 75%)",
-        }}
+        className="hidden lg:block absolute inset-0 -z-10 bg-cover bg-center"
+        style={{ backgroundImage: "url('https://res.cloudinary.com/dmutnjgp8/image/upload/v1796205569/Thales_Informatique_Africa_Partner_of_the_Year_lnvlql.webp')" }}
       />
 
       {/* ── CSS 3D animated background ── */}
@@ -182,7 +178,7 @@ export default function Hero() {
         </motion.div>
 
         <motion.h1 custom={1} variants={fadeUp} initial="hidden" animate="visible"
-          className="text-4xl sm:text-5xl lg:text-[64px] font-bold text-white leading-[1.1] tracking-tight"
+          className="sr-only"
         >
           Accélérez votre<br className="hidden sm:block" />
           {" "}<span className="gradient-text">transformation digitale</span>{" "}
