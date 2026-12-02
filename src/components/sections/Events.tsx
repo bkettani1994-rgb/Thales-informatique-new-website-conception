@@ -6,6 +6,20 @@ import { Calendar, MapPin, Video, Users, ArrowRight, EyeOff } from "lucide-react
 
 const events = [
   {
+    date: { day: "09", month: "Nov", year: "2026" },
+    title: "Sage Future for Partners Amsterdam 2026",
+    format: "Conférence internationale partenaires Sage",
+    formatIcon: Users,
+    seats: "3 jours — 09 au 11 novembre 2026",
+    location: "Beurs van Berlage, Amsterdam",
+    color: "bg-amber-500",
+    tag: "Africa Partner of the Year",
+    tagColor: "bg-amber-50 text-amber-700",
+    past: true,
+    partners: ["Sage"],
+    href: "/evenements/sage-future-for-partners",
+  },
+  {
     date: { day: "07", month: "Avr", year: "2026" },
     title: "Gitex Africa Morocco 2026",
     format: "Salon international",
