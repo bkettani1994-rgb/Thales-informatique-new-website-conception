@@ -94,13 +94,13 @@ export default function Hero() {
   }, []);
 
   return (
-    <section className="relative isolate aspect-square lg:aspect-auto lg:min-h-screen overflow-hidden flex items-center justify-center" style={{ background: "#060E1E" }}>
+    <section className="relative isolate aspect-[4/5] lg:aspect-auto lg:min-h-screen overflow-hidden flex items-center justify-center" style={{ background: "#060E1E" }}>
 
       {/* Bannière Africa Partner of the Year en arrière-plan — versions séparées mobile/desktop (background-image pour ne pas télécharger l'image inutile sur l'autre format) */}
       <div
         aria-hidden="true"
         className="block lg:hidden absolute inset-0 -z-10 bg-cover bg-center"
-        style={{ backgroundImage: "url('https://res.cloudinary.com/dmutnjgp8/image/upload/v1796210823/thales_informatique_Troph%C3%A9e_Partenaire_Afrique_de_l_Ann%C3%A9e_mobile_sf4lzf.webp')" }}
+        style={{ backgroundImage: "url('https://res.cloudinary.com/dmutnjgp8/image/upload/v1796212107/Thales_Informatique_Troph%C3%A9e_Partenaire_Afrique_FY26_bel9l7.webp')" }}
       />
       <div
         aria-hidden="true"
