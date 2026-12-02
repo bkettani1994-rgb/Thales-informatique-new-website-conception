@@ -96,7 +96,12 @@ export default function Hero() {
   return (
     <section className="relative isolate min-h-screen overflow-hidden flex items-center justify-center" style={{ background: "#060E1E" }}>
 
-      {/* Bannière Africa Partner of the Year en arrière-plan (desktop uniquement — background-image pour ne pas être téléchargée sur mobile) */}
+      {/* Bannière Africa Partner of the Year en arrière-plan — versions séparées mobile/desktop (background-image pour ne pas télécharger l'image inutile sur l'autre format) */}
+      <div
+        aria-hidden="true"
+        className="block lg:hidden absolute inset-0 -z-10 bg-cover bg-center"
+        style={{ backgroundImage: "url('https://res.cloudinary.com/dmutnjgp8/image/upload/v1796209517/Thales_Informatique_Africa_Partner_of_the_Year_for_mobile_xhve1i.webp')" }}
+      />
       <div
         aria-hidden="true"
         className="hidden lg:block absolute inset-0 -z-10 bg-cover bg-center"
