@@ -85,10 +85,10 @@ export default function Footer() {
   return (
     <footer className="bg-cta border-t border-white/15">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr_1fr] gap-10">
+        <div className="grid grid-cols-2 lg:grid-cols-6 gap-10">
 
-          {/* Col 1: Brand */}
-          <div className="col-span-2 lg:col-span-1 flex flex-col items-center text-center lg:items-start lg:text-left">
+          {/* Col 1: Brand — spans 2 cols on desktop */}
+          <div className="col-span-2 lg:col-span-2">
             <Link href="/" className="inline-flex mb-4">
               <img
                 src="https://res.cloudinary.com/dmutnjgp8/image/upload/v1780666585/thales_logo_blanc_petit_abarsy.png"
@@ -99,11 +99,6 @@ export default function Footer() {
             <p className="text-white/65 text-xs leading-relaxed mb-5 max-w-[220px]">
               Votre partenaire de confiance pour la transformation digitale des entreprises en Afrique et à l'international depuis 1996.
             </p>
-            <img
-              src="https://res.cloudinary.com/dmutnjgp8/image/upload/v1772719817/Sage_Partner-Badge_Business-Partner-Platinum_Full-Colour_RGB_jvbprx.jpg"
-              alt="Sage Business Partner Platinum"
-              className="h-9 w-auto rounded-lg mb-5"
-            />
 
             {/* Contact */}
             <div className="space-y-2 mb-6">
@@ -190,7 +185,7 @@ export default function Footer() {
           <p className="text-white/45 text-xs">
             © {new Date().getFullYear()} Thalès Informatique. Tous droits réservés.
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 w-full sm:w-auto">
+          <div className="flex gap-6">
             {[
               { label: "Politique de confidentialité", href: "/politique-de-confidentialite" },
               { label: "Mentions légales", href: "/mentions-legales" },
