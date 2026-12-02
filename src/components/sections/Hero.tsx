@@ -96,6 +96,14 @@ export default function Hero() {
   return (
     <section className="relative min-h-screen overflow-hidden flex items-center justify-center" style={{ background: "#060E1E" }}>
 
+      {/* [Test desktop uniquement] Bannière Africa Partner of the Year en arrière-plan */}
+      <img
+        src="https://res.cloudinary.com/dmutnjgp8/image/upload/v1796205569/Thales_Informatique_Africa_Partner_of_the_Year_lnvlql.webp"
+        alt=""
+        aria-hidden="true"
+        className="hidden lg:block absolute inset-0 w-full h-full object-cover -z-10"
+      />
+
       {/* ── CSS 3D animated background ── */}
       <div className="absolute inset-0 z-0" style={{
         background: `
