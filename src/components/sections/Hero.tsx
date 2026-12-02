@@ -109,7 +109,7 @@ export default function Hero() {
           radial-gradient(ellipse 110% 70% at 20% 20%, rgba(3,105,161,.22) 0%, transparent 55%),
           radial-gradient(ellipse 80% 60% at 80% 80%, rgba(14,165,233,.14) 0%, transparent 55%),
           radial-gradient(ellipse 60% 80% at 50% 50%, rgba(2,132,199,.10) 0%, transparent 60%),
-          linear-gradient(160deg, rgba(6,14,30,.7) 0%, rgba(10,22,40,.6) 40%, rgba(13,31,56,.6) 70%, rgba(6,14,30,.72) 100%)
+          linear-gradient(160deg, rgba(6,14,30,.38) 0%, rgba(10,22,40,.28) 40%, rgba(13,31,56,.28) 70%, rgba(6,14,30,.4) 100%)
         `,
       }} />
 
@@ -164,17 +164,17 @@ export default function Hero() {
         </motion.div>
       ))}
 
+      <motion.div custom={0} variants={fadeUp} initial="hidden" animate="visible"
+        className="absolute top-24 lg:top-28 left-1/2 -translate-x-1/2 z-10 inline-flex items-center gap-2 bg-white/8 backdrop-blur-sm border border-white/18 rounded-full px-4 py-1.5"
+      >
+        <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
+        <span className="text-white/78 text-xs font-medium tracking-wide whitespace-nowrap">
+          Partenaire de confiance depuis 1996
+        </span>
+      </motion.div>
+
       {/* ── Centered content ── */}
       <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center pt-24 pb-28">
-
-        <motion.div custom={0} variants={fadeUp} initial="hidden" animate="visible"
-          className="inline-flex items-center gap-2 bg-white/8 backdrop-blur-sm border border-white/18 rounded-full px-4 py-1.5 mb-7"
-        >
-          <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
-          <span className="text-white/78 text-xs font-medium tracking-wide">
-            Partenaire de confiance depuis 1996
-          </span>
-        </motion.div>
 
         <motion.h1 custom={1} variants={fadeUp} initial="hidden" animate="visible"
           className="sr-only"
