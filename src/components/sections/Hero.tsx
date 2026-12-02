@@ -105,7 +105,7 @@ export default function Hero() {
       <div
         aria-hidden="true"
         className="hidden lg:block absolute inset-0 -z-10 bg-cover bg-center"
-        style={{ backgroundImage: "url('https://res.cloudinary.com/dmutnjgp8/image/upload/v1796205569/Thales_Informatique_Africa_Partner_of_the_Year_lnvlql.webp')" }}
+        style={{ backgroundImage: "url('https://res.cloudinary.com/dmutnjgp8/image/upload/v1796210474/Thales_Informatique_Africa_Partner_of_the_Year_eoemr5.webp')" }}
       />
 
       {/* ── CSS 3D animated background ── */}
