@@ -108,8 +108,8 @@ export default function Hero() {
         style={{ backgroundImage: "url('https://res.cloudinary.com/dmutnjgp8/image/upload/v1796210474/Thales_Informatique_Africa_Partner_of_the_Year_eoemr5.webp')" }}
       />
 
-      {/* ── CSS 3D animated background (desktop uniquement masqué pour laisser voir la bannière sans voile) ── */}
-      <div className="absolute inset-0 z-0 lg:hidden" style={{
+      {/* ── CSS 3D animated background (masqué pour laisser voir la bannière sans voile, mobile + desktop) ── */}
+      <div className="hidden absolute inset-0 z-0" style={{
         background: `
           radial-gradient(ellipse 110% 70% at 20% 20%, rgba(3,105,161,.22) 0%, transparent 55%),
           radial-gradient(ellipse 80% 60% at 80% 80%, rgba(14,165,233,.14) 0%, transparent 55%),
