@@ -94,14 +94,13 @@ export default function Hero() {
   }, []);
 
   return (
-    <section className="relative min-h-screen overflow-hidden flex items-center justify-center" style={{ background: "#060E1E" }}>
+    <section className="relative isolate min-h-screen overflow-hidden flex items-center justify-center" style={{ background: "#060E1E" }}>
 
-      {/* [Test desktop uniquement] Bannière Africa Partner of the Year en arrière-plan */}
-      <img
-        src="https://res.cloudinary.com/dmutnjgp8/image/upload/v1796205569/Thales_Informatique_Africa_Partner_of_the_Year_lnvlql.webp"
-        alt=""
+      {/* Bannière Africa Partner of the Year en arrière-plan (desktop uniquement — background-image pour ne pas être téléchargée sur mobile) */}
+      <div
         aria-hidden="true"
-        className="hidden lg:block absolute inset-0 w-full h-full object-cover -z-10"
+        className="hidden lg:block absolute inset-0 -z-10 bg-cover bg-center"
+        style={{ backgroundImage: "url('https://res.cloudinary.com/dmutnjgp8/image/upload/v1796205569/Thales_Informatique_Africa_Partner_of_the_Year_lnvlql.webp')" }}
       />
 
       {/* ── CSS 3D animated background ── */}
@@ -110,7 +109,7 @@ export default function Hero() {
           radial-gradient(ellipse 110% 70% at 20% 20%, rgba(3,105,161,.22) 0%, transparent 55%),
           radial-gradient(ellipse 80% 60% at 80% 80%, rgba(14,165,233,.14) 0%, transparent 55%),
           radial-gradient(ellipse 60% 80% at 50% 50%, rgba(2,132,199,.10) 0%, transparent 60%),
-          linear-gradient(160deg, #060E1E 0%, #0A1628 40%, #0D1F38 70%, #060E1E 100%)
+          linear-gradient(160deg, rgba(6,14,30,.7) 0%, rgba(10,22,40,.6) 40%, rgba(13,31,56,.6) 70%, rgba(6,14,30,.72) 100%)
         `,
       }} />
 
