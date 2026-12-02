@@ -100,7 +100,7 @@ export default function Hero() {
       <div
         aria-hidden="true"
         className="block lg:hidden absolute inset-0 -z-10 bg-cover bg-center"
-        style={{ backgroundImage: "url('https://res.cloudinary.com/dmutnjgp8/image/upload/v1796209517/Thales_Informatique_Africa_Partner_of_the_Year_for_mobile_xhve1i.webp')" }}
+        style={{ backgroundImage: "url('https://res.cloudinary.com/dmutnjgp8/image/upload/v1796210823/thales_informatique_Troph%C3%A9e_Partenaire_Afrique_de_l_Ann%C3%A9e_mobile_sf4lzf.webp')" }}
       />
       <div
         aria-hidden="true"
