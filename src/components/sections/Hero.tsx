@@ -157,8 +157,7 @@ export default function Hero() {
           initial={{ opacity: 0, scale: 0.85 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: s.delay, duration: 0.5, ease: "backOut" }}
-          className={`absolute hidden lg:block bg-white/8 backdrop-blur-md border border-white/18 rounded-2xl px-4 py-3 ${s.pos}`}
-          style={{ zIndex: 9 }}
+          className="sr-only"
         >
           <div className="text-xl font-bold text-white leading-none">{s.value}</div>
           <div className="text-[10px] text-white/50 mt-0.5 font-medium">{s.label}</div>
@@ -186,13 +185,13 @@ export default function Hero() {
         </motion.h1>
 
         <motion.p custom={2} variants={fadeUp} initial="hidden" animate="visible"
-          className="mt-7 text-base sm:text-lg text-white/52 leading-relaxed max-w-2xl mx-auto"
+          className="sr-only"
         >
           Depuis plus de 30 ans, Thalès Informatique accompagne les entreprises au Maroc dans leur transformation digitale grâce à des solutions ERP, Finance, RH, GMAO et à un accompagnement métier adapté à chaque secteur d&apos;activité.
         </motion.p>
 
         <motion.div custom={3} variants={fadeUp} initial="hidden" animate="visible"
-          className="mt-7 flex flex-wrap justify-center gap-2"
+          className="sr-only"
         >
           {trustedBadges.map((badge) => (
             <span key={badge}
@@ -205,7 +204,7 @@ export default function Hero() {
         </motion.div>
 
         <motion.div custom={4} variants={fadeUp} initial="hidden" animate="visible"
-          className="mt-9 flex flex-wrap justify-center gap-3"
+          className="sr-only"
         >
           <a href="#contact"
             className="group inline-flex items-center gap-2 bg-cta hover:bg-cta-hover text-white font-semibold px-7 py-4 rounded-xl transition-all duration-200 shadow-xl shadow-cta/35 cursor-pointer text-sm sm:text-base"
@@ -224,7 +223,7 @@ export default function Hero() {
 
       {/* Scroll indicator */}
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.8 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 z-10"
+        className="sr-only"
       >
         <span className="text-white/28 text-[10px] font-semibold tracking-widest uppercase">Découvrir</span>
         <motion.div
