@@ -165,10 +165,10 @@ export default function Hero() {
       ))}
 
       <motion.div custom={0} variants={fadeUp} initial="hidden" animate="visible"
-        className="absolute top-24 lg:top-28 left-1/2 -translate-x-1/2 z-10 inline-flex items-center gap-2.5 bg-white/8 backdrop-blur-sm border border-white/18 rounded-full px-6 py-2.5"
+        className="absolute top-20 left-1/2 -translate-x-1/2 z-10 inline-flex items-center gap-2 bg-white/8 backdrop-blur-sm border border-white/18 rounded-full px-4 py-1.5"
       >
-        <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
-        <span className="text-white/78 text-sm font-medium tracking-wide whitespace-nowrap">
+        <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
+        <span className="text-white/78 text-xs font-medium tracking-wide whitespace-nowrap">
           Partenaire de confiance depuis 1996
         </span>
       </motion.div>
