@@ -58,7 +58,7 @@ const events: EventItem[] = [
     past: true,
     teaser: false,
     color: "bg-slate-500",
-    image: "https://res.cloudinary.com/dmutnjgp8/image/upload/v1781604816/10_odcrxf.jpg",
+    image: "/images/events/gitex-africa-morocco-2026.webp",
     href: "/evenements/gitex-africa-morocco-2026",
   },
   {
@@ -246,13 +246,13 @@ export default function Events() {
                     </span>
 
                     <div className="absolute bottom-5 left-5 right-5">
-                      <h3 className="text-white text-lg sm:text-xl font-bold leading-tight mb-2.5">{event.title}</h3>
+                      <h3 className="text-white text-lg sm:text-xl font-bold leading-tight mb-2.5 line-clamp-2 min-h-[2.5rem] sm:min-h-[3rem]">{event.title}</h3>
                       <span className="block w-10 h-1 bg-cta rounded-full" />
                     </div>
                   </div>
 
                   {/* Content */}
-                  <div className="p-5">
+                  <div className="p-5 flex flex-col flex-1">
                     <p className="text-sm text-secondary mb-4 leading-relaxed">{event.subtitle}</p>
 
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-secondary mb-5 pb-5 border-b border-slate-100">
@@ -269,27 +269,29 @@ export default function Events() {
                       </span>
                     </div>
 
-                    {event.teaser ? (
-                      <span className="w-full flex items-center justify-center gap-2 text-xs font-semibold text-secondary/50 border border-dashed border-slate-200 rounded-full py-3 select-none">
-                        Bientôt révélé
-                      </span>
-                    ) : event.past ? (
-                      <Link
-                        href={event.href!}
-                        className="w-full flex items-center justify-center gap-2 text-sm font-semibold text-cta border border-cta/30 rounded-full py-3 hover:bg-cta hover:text-white transition-all duration-200"
-                      >
-                        Voir le compte-rendu
-                        <ArrowRight size={14} />
-                      </Link>
-                    ) : (
-                      <Link
-                        href={event.href!}
-                        className="w-full flex items-center justify-center gap-2 text-sm font-semibold text-white bg-cta rounded-full py-3 hover:bg-cta-hover transition-all duration-200"
-                      >
-                        {event.ctaLabel}
-                        <ArrowRight size={14} />
-                      </Link>
-                    )}
+                    <div className="mt-auto">
+                      {event.teaser ? (
+                        <span className="w-full flex items-center justify-center gap-2 text-xs font-semibold text-secondary/50 border border-dashed border-slate-200 rounded-full py-3 select-none">
+                          Bientôt révélé
+                        </span>
+                      ) : event.past ? (
+                        <Link
+                          href={event.href!}
+                          className="w-full flex items-center justify-center gap-2 text-sm font-semibold text-cta border border-cta/30 rounded-full py-3 hover:bg-cta hover:text-white transition-all duration-200"
+                        >
+                          Voir le compte-rendu
+                          <ArrowRight size={14} />
+                        </Link>
+                      ) : (
+                        <Link
+                          href={event.href!}
+                          className="w-full flex items-center justify-center gap-2 text-sm font-semibold text-white bg-cta rounded-full py-3 hover:bg-cta-hover transition-all duration-200"
+                        >
+                          {event.ctaLabel}
+                          <ArrowRight size={14} />
+                        </Link>
+                      )}
+                    </div>
                   </div>
                 </>
               );
@@ -297,11 +299,11 @@ export default function Events() {
               return (
                 <div
                   key={event.title}
-                  className="group relative bg-white border border-border rounded-3xl overflow-hidden flex-shrink-0 snap-start w-[85vw] sm:w-[calc(50%-10px)] lg:w-[calc(33.333%-14px)]"
+                  className="group relative bg-white border border-border rounded-3xl overflow-hidden flex-shrink-0 snap-start w-[85vw] sm:w-[calc(50%-10px)] lg:w-[calc(33.333%-14px)] flex flex-col"
                 >
                   {event.teaser ? (
                     <>
-                      <div className="blur-sm select-none pointer-events-none">{cardInner}</div>
+                      <div className="blur-sm select-none pointer-events-none h-full flex flex-col">{cardInner}</div>
                       <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-white/30">
                         <span className="flex items-center gap-2 bg-white border border-border shadow-sm text-[11px] font-bold uppercase tracking-wide text-secondary px-4 py-2 rounded-full">
                           <EyeOff size={13} />
