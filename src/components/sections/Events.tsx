@@ -208,7 +208,7 @@ export default function Events() {
           </div>
           <Link
             href="/evenements"
-            className="group inline-flex items-center gap-2 bg-primary text-white text-sm font-semibold px-5 py-3 rounded-full hover:bg-primary/90 transition-colors duration-200 cursor-pointer shrink-0"
+            className="group inline-flex items-center gap-2 text-cta text-sm font-semibold hover:text-cta-hover transition-colors duration-200 cursor-pointer shrink-0"
           >
             Voir tous les événements
             <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform duration-200" />
