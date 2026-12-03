@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { Calendar, Clock, MapPin, Video, Users, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { Calendar, Clock, MapPin, Video, Users, ArrowRight, ChevronLeft, ChevronRight, EyeOff } from "lucide-react";
 
 type EventCategory = "evenement" | "webinaire" | "atelier";
 
@@ -218,80 +218,100 @@ export default function Events() {
             className="flex gap-5 overflow-x-auto scroll-smooth snap-x snap-mandatory"
             style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
           >
-            {items.map((event) => (
-              <div
-                key={event.title}
-                className="group relative bg-white border border-border rounded-3xl overflow-hidden flex-shrink-0 snap-start w-[85vw] sm:w-[calc(50%-10px)] lg:w-[calc(33.333%-14px)]"
-              >
-                {/* Image / color band */}
-                <div className="relative h-56 sm:h-60 overflow-hidden">
-                  {event.image ? (
-                    <img
-                      src={event.image}
-                      alt={event.title}
-                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                  ) : (
-                    <div className={`absolute inset-0 ${event.color}`} />
-                  )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
-
-                  <span
-                    className={`absolute top-4 left-4 text-xs font-bold px-3 py-1.5 rounded-full ${
-                      event.past ? "bg-white/90 text-primary" : "bg-cta text-white"
-                    }`}
-                  >
-                    {event.past ? "Passé" : "À venir"}
-                  </span>
-
-                  <div className="absolute bottom-5 left-5 right-5">
-                    <h3 className="text-white text-lg sm:text-xl font-bold leading-tight mb-2.5">{event.title}</h3>
-                    <span className="block w-10 h-1 bg-cta rounded-full" />
-                  </div>
-                </div>
-
-                {/* Content */}
-                <div className="p-5">
-                  <p className="text-sm text-secondary mb-4 leading-relaxed">{event.subtitle}</p>
-
-                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-secondary mb-5 pb-5 border-b border-slate-100">
-                    <span className="flex items-center gap-1.5">
-                      <Calendar size={13} className="text-slate-400 shrink-0" /> {event.dateLabel}
-                    </span>
-                    {event.timeLabel && (
-                      <span className="flex items-center gap-1.5 pl-4 border-l border-slate-200">
-                        <Clock size={13} className="text-slate-400 shrink-0" /> {event.timeLabel}
-                      </span>
+            {items.map((event) => {
+              const cardInner = (
+                <>
+                  {/* Image / color band */}
+                  <div className="relative h-56 sm:h-60 overflow-hidden">
+                    {event.image ? (
+                      <img
+                        src={event.image}
+                        alt={event.title}
+                        className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    ) : (
+                      <div className={`absolute inset-0 ${event.color}`} />
                     )}
-                    <span className="flex items-center gap-1.5 pl-4 border-l border-slate-200">
-                      <MapPin size={13} className="text-slate-400 shrink-0" /> {event.location}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+
+                    <span
+                      className={`absolute top-4 left-4 text-xs font-bold px-3 py-1.5 rounded-full ${
+                        event.past ? "bg-white/90 text-primary" : "bg-cta text-white"
+                      }`}
+                    >
+                      {event.past ? "Passé" : "À venir"}
                     </span>
+
+                    <div className="absolute bottom-5 left-5 right-5">
+                      <h3 className="text-white text-lg sm:text-xl font-bold leading-tight mb-2.5">{event.title}</h3>
+                      <span className="block w-10 h-1 bg-cta rounded-full" />
+                    </div>
                   </div>
 
+                  {/* Content */}
+                  <div className="p-5">
+                    <p className="text-sm text-secondary mb-4 leading-relaxed">{event.subtitle}</p>
+
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-secondary mb-5 pb-5 border-b border-slate-100">
+                      <span className="flex items-center gap-1.5">
+                        <Calendar size={13} className="text-slate-400 shrink-0" /> {event.dateLabel}
+                      </span>
+                      {event.timeLabel && (
+                        <span className="flex items-center gap-1.5 pl-4 border-l border-slate-200">
+                          <Clock size={13} className="text-slate-400 shrink-0" /> {event.timeLabel}
+                        </span>
+                      )}
+                      <span className="flex items-center gap-1.5 pl-4 border-l border-slate-200">
+                        <MapPin size={13} className="text-slate-400 shrink-0" /> {event.location}
+                      </span>
+                    </div>
+
+                    {event.teaser ? (
+                      <span className="w-full flex items-center justify-center gap-2 text-xs font-semibold text-secondary/50 border border-dashed border-slate-200 rounded-full py-3 select-none">
+                        Bientôt révélé
+                      </span>
+                    ) : event.past ? (
+                      <Link
+                        href={event.href!}
+                        className="w-full flex items-center justify-center gap-2 text-sm font-semibold text-cta border border-cta/30 rounded-full py-3 hover:bg-cta hover:text-white transition-all duration-200"
+                      >
+                        Voir le compte-rendu
+                        <ArrowRight size={14} />
+                      </Link>
+                    ) : (
+                      <Link
+                        href={event.href!}
+                        className="w-full flex items-center justify-center gap-2 text-sm font-semibold text-white bg-cta rounded-full py-3 hover:bg-cta-hover transition-all duration-200"
+                      >
+                        {event.ctaLabel}
+                        <ArrowRight size={14} />
+                      </Link>
+                    )}
+                  </div>
+                </>
+              );
+
+              return (
+                <div
+                  key={event.title}
+                  className="group relative bg-white border border-border rounded-3xl overflow-hidden flex-shrink-0 snap-start w-[85vw] sm:w-[calc(50%-10px)] lg:w-[calc(33.333%-14px)]"
+                >
                   {event.teaser ? (
-                    <span className="w-full flex items-center justify-center gap-2 text-xs font-semibold text-secondary/50 border border-dashed border-slate-200 rounded-full py-3 select-none">
-                      Bientôt révélé
-                    </span>
-                  ) : event.past ? (
-                    <Link
-                      href={event.href!}
-                      className="w-full flex items-center justify-center gap-2 text-sm font-semibold text-cta border border-cta/30 rounded-full py-3 hover:bg-cta hover:text-white transition-all duration-200"
-                    >
-                      Voir le compte-rendu
-                      <ArrowRight size={14} />
-                    </Link>
+                    <>
+                      <div className="blur-sm select-none pointer-events-none">{cardInner}</div>
+                      <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-white/30">
+                        <span className="flex items-center gap-2 bg-white border border-border shadow-sm text-[11px] font-bold uppercase tracking-wide text-secondary px-4 py-2 rounded-full">
+                          <EyeOff size={13} />
+                          Bientôt révélé
+                        </span>
+                      </div>
+                    </>
                   ) : (
-                    <Link
-                      href={event.href!}
-                      className="w-full flex items-center justify-center gap-2 text-sm font-semibold text-white bg-cta rounded-full py-3 hover:bg-cta-hover transition-all duration-200"
-                    >
-                      {event.ctaLabel}
-                      <ArrowRight size={14} />
-                    </Link>
+                    cardInner
                   )}
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
 
           {/* Pagination controls */}
