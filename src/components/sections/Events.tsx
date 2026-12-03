@@ -82,6 +82,7 @@ const events: EventItem[] = [
     past: true,
     teaser: false,
     color: "bg-blue-700",
+    image: "https://res.cloudinary.com/dmutnjgp8/image/upload/v1796313645/banniere_event_sage_100_experience_thales_informatique_wqja6w.png",
     href: "/evenements/webinaire-sage-100-experience",
   },
   {
