@@ -1,111 +1,166 @@
 "use client";
 
+import { useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { Calendar, MapPin, Video, Users, ArrowRight, EyeOff } from "lucide-react";
+import { Calendar, Clock, MapPin, Video, Users, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 
-const events = [
+type EventCategory = "evenement" | "webinaire" | "atelier";
+
+type EventItem = {
+  title: string;
+  subtitle: string;
+  dateLabel: string;
+  timeLabel?: string;
+  location: string;
+  category: EventCategory;
+  past: boolean;
+  teaser: boolean;
+  color: string;
+  image?: string;
+  ctaLabel?: string;
+  href?: string;
+};
+
+const events: EventItem[] = [
   {
-    date: { day: "09", month: "Nov", year: "2026" },
+    title: "Sage Africa Tour Casablanca 2026",
+    subtitle: "IA & facturation électronique : prenez une longueur d'avance.",
+    dateLabel: "Mardi 8 décembre 2026",
+    timeLabel: "14h30 – 18h00",
+    location: "Le Carré d'Or, Casablanca",
+    category: "evenement",
+    past: false,
+    teaser: false,
+    color: "bg-cta",
+    image: "https://res.cloudinary.com/dmutnjgp8/image/upload/v1795193890/le-carre-dor-1_yr45pd.webp",
+    ctaLabel: "Je réserve ma place",
+    href: "/lp/sage-africa-tour",
+  },
+  {
     title: "Sage Future for Partners Amsterdam 2026",
-    format: "Conférence internationale partenaires Sage",
-    formatIcon: Users,
-    seats: "3 jours — 09 au 11 novembre 2026",
+    subtitle: "Thalès Informatique y a reçu le trophée Africa Partner of the Year.",
+    dateLabel: "09 au 11 novembre 2026",
     location: "Beurs van Berlage, Amsterdam",
-    color: "bg-amber-500",
-    tag: "Africa Partner of the Year",
-    tagColor: "bg-amber-50 text-amber-700",
+    category: "evenement",
     past: true,
-    partners: ["Sage"],
+    teaser: false,
+    color: "bg-amber-500",
     href: "/evenements/sage-future-for-partners",
   },
   {
-    date: { day: "07", month: "Avr", year: "2026" },
     title: "Gitex Africa Morocco 2026",
-    format: "Salon international",
-    formatIcon: Users,
-    seats: "3 jours — 07 au 09 avril 2026",
+    subtitle: "Le plus grand salon technologique d'Afrique.",
+    dateLabel: "07 au 09 avril 2026",
     location: "Marrakech",
-    color: "bg-slate-500",
-    tag: "Tech & Innovation",
-    tagColor: "bg-slate-100 text-slate-600",
+    category: "evenement",
     past: true,
-    partners: [],
+    teaser: false,
+    color: "bg-slate-500",
     href: "/evenements/gitex-africa-morocco-2026",
   },
   {
-    date: { day: "13", month: "Mai", year: "2026" },
-    title: "Comment la stratégie RH et le SIRH soutiennent la croissance des entreprises",
-    format: "Conférence & networking",
-    formatIcon: Users,
-    seats: "En partenariat avec Sage · Factorial · Héliolys",
-    location: "Hotel Onomo Bd Al Massira, Casablanca",
-    color: "bg-teal-600",
-    tag: "RH & SIRH",
-    tagColor: "bg-teal-50 text-teal-700",
+    title: "Stratégie RH & SIRH : soutenir la croissance",
+    subtitle: "En partenariat avec Sage, Factorial et Héliolys.",
+    dateLabel: "13 mai 2026",
+    location: "Hôtel Onomo, Casablanca",
+    category: "evenement",
     past: true,
-    partners: ["Sage", "Factorial", "Héliolys"],
+    teaser: false,
+    color: "bg-teal-600",
     href: "/evenements/strategie-rh-sirh-croissance",
   },
   {
-    date: { day: "09", month: "Sep", year: "2026" },
-    title: "Sage 100 Expérience Édition : votre solution réinventée",
-    format: "Webinaire en ligne",
-    formatIcon: Video,
-    seats: "Places limitées",
+    title: "Sage 100 Expérience Édition",
+    subtitle: "Votre solution de gestion, réinventée.",
+    dateLabel: "09 septembre 2026",
     location: "En ligne",
-    color: "bg-cta",
-    tag: "Nouveauté",
-    tagColor: "bg-blue-50 text-blue-700",
+    category: "webinaire",
     past: true,
-    partners: [],
+    teaser: false,
+    color: "bg-blue-700",
     href: "/evenements/webinaire-sage-100-experience",
   },
   {
-    date: { day: "18", month: "Jun", year: "2026" },
-    title: "Webinaire : Optimisez votre clôture comptable avec l'IA",
-    format: "Webinaire en ligne",
-    formatIcon: Video,
-    seats: "120 places disponibles",
+    title: "Optimisez votre clôture comptable avec l'IA",
+    subtitle: "120 places disponibles.",
+    dateLabel: "18 juin 2026",
     location: "Zoom",
+    category: "webinaire",
+    past: false,
+    teaser: true,
     color: "bg-blue-600",
-    tag: "Finance",
-    tagColor: "bg-blue-50 text-blue-700",
-    past: false,
-    partners: [],
-    href: "/evenements/webinaire-cloture-comptable-ia",
   },
   {
-    date: { day: "25", month: "Jun", year: "2026" },
-    title: "Forum ERP Casablanca : L'avenir de la gestion d'entreprise",
-    format: "Événement présentiel",
-    formatIcon: Users,
-    seats: "250 places",
+    title: "Forum ERP Casablanca",
+    subtitle: "L'avenir de la gestion d'entreprise.",
+    dateLabel: "25 juin 2026",
     location: "Hôtel Sofitel, Casablanca",
-    color: "bg-violet-600",
-    tag: "ERP",
-    tagColor: "bg-violet-50 text-violet-700",
+    category: "evenement",
     past: false,
-    partners: [],
-    href: "/evenements/forum-erp-casablanca",
+    teaser: true,
+    color: "bg-violet-600",
   },
   {
-    date: { day: "10", month: "Jul", year: "2026" },
-    title: "Atelier : Pilotage de la performance avec les tableaux de bord BI",
-    format: "Atelier interactif",
-    formatIcon: Calendar,
-    seats: "30 places limitées",
+    title: "Pilotage de la performance avec les tableaux de bord BI",
+    subtitle: "30 places limitées.",
+    dateLabel: "10 juillet 2026",
     location: "Thalès Informatique, Casablanca",
-    color: "bg-emerald-600",
-    tag: "Business Intelligence",
-    tagColor: "bg-emerald-50 text-emerald-700",
+    category: "atelier",
     past: false,
-    partners: [],
-    href: "/evenements/atelier-pilotage-performance-bi",
+    teaser: true,
+    color: "bg-emerald-600",
   },
 ];
 
+const filters: { key: "tous" | EventCategory; label: string; icon?: typeof Calendar }[] = [
+  { key: "tous", label: "Tous" },
+  { key: "evenement", label: "Événements", icon: Calendar },
+  { key: "webinaire", label: "Webinaires", icon: Video },
+  { key: "atelier", label: "Ateliers", icon: Users },
+];
+
 export default function Events() {
+  const [filter, setFilter] = useState<"tous" | EventCategory>("tous");
+  const [current, setCurrent] = useState(0);
+  const [itemsPerView, setItemsPerView] = useState(1);
+  const trackRef = useRef<HTMLDivElement>(null);
+
+  const items = filter === "tous" ? events : events.filter((e) => e.category === filter);
+
+  useEffect(() => {
+    const update = () => {
+      const w = window.innerWidth;
+      if (w >= 1024) setItemsPerView(3);
+      else if (w >= 640) setItemsPerView(2);
+      else setItemsPerView(1);
+    };
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, []);
+
+  const pages = Math.max(1, items.length - itemsPerView + 1);
+
+  useEffect(() => {
+    setCurrent(0);
+    trackRef.current?.scrollTo({ left: 0 });
+  }, [filter]);
+
+  useEffect(() => {
+    if (current > pages - 1) setCurrent(pages - 1);
+  }, [pages, current]);
+
+  const scrollToIndex = (index: number) => {
+    setCurrent(index);
+    if (!trackRef.current) return;
+    const card = trackRef.current.children[index] as HTMLElement;
+    if (card) trackRef.current.scrollTo({ left: card.offsetLeft, behavior: "smooth" });
+  };
+
+  const prev = () => scrollToIndex((current - 1 + pages) % pages);
+  const next = () => scrollToIndex((current + 1) % pages);
+
   return (
     <section className="py-24 bg-bg-base" id="evenements">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -115,116 +170,161 @@ export default function Events() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-12"
+          className="mb-10"
         >
-          <div>
-            <span className="inline-block text-xs font-semibold text-cta uppercase tracking-widest mb-3">
-              Agenda
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-bold text-primary tracking-tight">
-              Événements & webinaires
-            </h2>
-            <p className="mt-3 text-base text-secondary max-w-lg leading-relaxed">
-              Participez à nos événements pour rester à la pointe de
-              l'innovation et échanger avec nos experts.
-            </p>
+          <span className="inline-block text-xs font-semibold text-cta uppercase tracking-widest mb-3">
+            Agenda
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-bold text-primary tracking-tight">
+            Événements & webinaires
+          </h2>
+          <p className="mt-3 text-base text-secondary max-w-lg leading-relaxed">
+            Participez à nos événements pour rester à la pointe de
+            l'innovation et échanger avec nos experts.
+          </p>
+        </motion.div>
+
+        {/* Filters + CTA */}
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
+          <div className="flex flex-wrap gap-2">
+            {filters.map((f) => (
+              <button
+                key={f.key}
+                onClick={() => setFilter(f.key)}
+                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-semibold border transition-colors duration-200 cursor-pointer ${
+                  filter === f.key
+                    ? "bg-cta text-white border-cta"
+                    : "bg-white text-primary border-slate-200 hover:border-cta/40"
+                }`}
+              >
+                {f.icon && <f.icon size={15} />}
+                {f.label}
+              </button>
+            ))}
           </div>
           <Link
             href="/evenements"
-            className="group inline-flex items-center gap-2 text-cta font-semibold text-sm hover:text-cta-hover transition-colors duration-200 cursor-pointer shrink-0"
+            className="group inline-flex items-center gap-2 bg-primary text-white text-sm font-semibold px-5 py-3 rounded-full hover:bg-primary/90 transition-colors duration-200 cursor-pointer shrink-0"
           >
             Voir tous les événements
             <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform duration-200" />
           </Link>
-        </motion.div>
+        </div>
 
-        {/* Event cards */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {events.slice(0, 3).map((event, i) => {
-            const teaser = !event.past;
-            const Card = (
-              <motion.div
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1, duration: 0.5 }}
-                className={`group relative bg-white border border-border rounded-2xl overflow-hidden h-full ${
-                  teaser ? "cursor-default" : "cursor-pointer card-hover"
-                }`}
+        {/* Carousel */}
+        <div className="relative">
+          <div
+            ref={trackRef}
+            className="flex gap-5 overflow-x-auto scroll-smooth snap-x snap-mandatory"
+            style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+          >
+            {items.map((event) => (
+              <div
+                key={event.title}
+                className="group relative bg-white border border-border rounded-3xl overflow-hidden flex-shrink-0 snap-start w-[85vw] sm:w-[calc(50%-10px)] lg:w-[calc(33.333%-14px)]"
               >
-                <div className={teaser ? "blur-sm select-none pointer-events-none" : ""}>
-                  {/* Color bar + date */}
-                  <div className={`${event.color} ${event.past ? "opacity-70" : ""} px-5 py-4 flex items-center justify-between`}>
-                    <div className="text-white">
-                      <div className="text-3xl font-bold leading-none">{event.date.day}</div>
-                      <div className="text-sm text-white/80 font-medium">
-                        {event.date.month} {event.date.year}
-                      </div>
-                    </div>
-                    <div className="flex flex-col items-end gap-1.5">
-                      {event.past && (
-                        <span className="bg-white/20 text-white text-[10px] font-bold uppercase tracking-wide px-2.5 py-1 rounded-full">
-                          Passé
-                        </span>
-                      )}
-                      <span className={`${event.tagColor} text-[10px] font-bold uppercase tracking-wide px-2.5 py-1 rounded-full`}>
-                        {event.tag}
-                      </span>
-                    </div>
-                  </div>
+                {/* Image / color band */}
+                <div className="relative h-56 sm:h-60 overflow-hidden">
+                  {event.image ? (
+                    <img
+                      src={event.image}
+                      alt={event.title}
+                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  ) : (
+                    <div className={`absolute inset-0 ${event.color}`} />
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
 
-                  {/* Content */}
-                  <div className="p-5">
-                    <h3 className="text-sm font-bold text-primary leading-snug mb-3 group-hover:text-cta transition-colors duration-200">
-                      {event.title}
-                    </h3>
+                  <span
+                    className={`absolute top-4 left-4 text-xs font-bold px-3 py-1.5 rounded-full ${
+                      event.past ? "bg-white/90 text-primary" : "bg-cta text-white"
+                    }`}
+                  >
+                    {event.past ? "Passé" : "À venir"}
+                  </span>
 
-                    <div className="space-y-1.5 mb-4">
-                      <div className="flex items-center gap-2 text-xs text-secondary">
-                        <event.formatIcon size={13} className="text-slate-400 shrink-0" />
-                        <span>{event.format}</span>
-                      </div>
-                      <div className="flex items-center gap-2 text-xs text-secondary">
-                        <MapPin size={13} className="text-slate-400 shrink-0" />
-                        <span>{event.location}</span>
-                      </div>
-                      <div className="flex items-center gap-2 text-xs text-secondary">
-                        <Users size={13} className="text-slate-400 shrink-0" />
-                        <span>{event.seats}</span>
-                      </div>
-                    </div>
-
-                    {event.past ? (
-                      <div className="w-full flex items-center justify-center gap-2 text-xs font-semibold text-secondary/60 border border-border rounded-lg py-2.5 bg-bg-base select-none">
-                        Voir le compte-rendu
-                      </div>
-                    ) : (
-                      <span className="w-full flex items-center justify-center gap-2 text-xs font-semibold text-cta border border-cta/30 rounded-lg py-2.5 group-hover:bg-cta group-hover:text-white transition-all duration-200">
-                        En savoir plus
-                        <ArrowRight size={13} />
-                      </span>
-                    )}
+                  <div className="absolute bottom-5 left-5 right-5">
+                    <h3 className="text-white text-lg sm:text-xl font-bold leading-tight mb-2.5">{event.title}</h3>
+                    <span className="block w-10 h-1 bg-cta rounded-full" />
                   </div>
                 </div>
 
-                {teaser && (
-                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-white/30">
-                    <span className="flex items-center gap-2 bg-white border border-border shadow-sm text-[11px] font-bold uppercase tracking-wide text-secondary px-4 py-2 rounded-full">
-                      <EyeOff size={13} />
-                      Bientôt révélé
+                {/* Content */}
+                <div className="p-5">
+                  <p className="text-sm text-secondary mb-4 leading-relaxed">{event.subtitle}</p>
+
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-secondary mb-5 pb-5 border-b border-slate-100">
+                    <span className="flex items-center gap-1.5">
+                      <Calendar size={13} className="text-slate-400 shrink-0" /> {event.dateLabel}
+                    </span>
+                    {event.timeLabel && (
+                      <span className="flex items-center gap-1.5 pl-4 border-l border-slate-200">
+                        <Clock size={13} className="text-slate-400 shrink-0" /> {event.timeLabel}
+                      </span>
+                    )}
+                    <span className="flex items-center gap-1.5 pl-4 border-l border-slate-200">
+                      <MapPin size={13} className="text-slate-400 shrink-0" /> {event.location}
                     </span>
                   </div>
-                )}
-              </motion.div>
-            );
-            return teaser ? (
-              <div key={event.title}>{Card}</div>
-            ) : (
-              <Link href={event.href} key={event.title}>
-                {Card}
-              </Link>
-            );
-          })}
+
+                  {event.teaser ? (
+                    <span className="w-full flex items-center justify-center gap-2 text-xs font-semibold text-secondary/50 border border-dashed border-slate-200 rounded-full py-3 select-none">
+                      Bientôt révélé
+                    </span>
+                  ) : event.past ? (
+                    <Link
+                      href={event.href!}
+                      className="w-full flex items-center justify-center gap-2 text-sm font-semibold text-cta border border-cta/30 rounded-full py-3 hover:bg-cta hover:text-white transition-all duration-200"
+                    >
+                      Voir le compte-rendu
+                      <ArrowRight size={14} />
+                    </Link>
+                  ) : (
+                    <Link
+                      href={event.href!}
+                      className="w-full flex items-center justify-center gap-2 text-sm font-semibold text-white bg-cta rounded-full py-3 hover:bg-cta-hover transition-all duration-200"
+                    >
+                      {event.ctaLabel}
+                      <ArrowRight size={14} />
+                    </Link>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Pagination controls */}
+          <div className="flex items-center justify-center gap-4 mt-10">
+            <button
+              onClick={prev}
+              className="w-10 h-10 rounded-full border border-slate-200 hover:border-cta/40 bg-white hover:bg-blue-50 text-primary flex items-center justify-center transition-all duration-200 cursor-pointer"
+              aria-label="Précédent"
+            >
+              <ChevronLeft size={18} />
+            </button>
+
+            <div className="flex gap-2">
+              {Array.from({ length: pages }).map((_, i) => (
+                <button
+                  key={i}
+                  onClick={() => scrollToIndex(i)}
+                  className={`transition-all duration-300 rounded-full cursor-pointer ${
+                    i === current ? "w-6 h-2 bg-cta" : "w-2 h-2 bg-slate-300 hover:bg-slate-400"
+                  }`}
+                  aria-label={`Page ${i + 1}`}
+                />
+              ))}
+            </div>
+
+            <button
+              onClick={next}
+              className="w-10 h-10 rounded-full border border-slate-200 hover:border-cta/40 bg-white hover:bg-blue-50 text-primary flex items-center justify-center transition-all duration-200 cursor-pointer"
+              aria-label="Suivant"
+            >
+              <ChevronRight size={18} />
+            </button>
+          </div>
         </div>
       </div>
     </section>
