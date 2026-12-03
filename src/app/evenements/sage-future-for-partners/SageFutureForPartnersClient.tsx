@@ -8,14 +8,42 @@ import Navbar from "@/components/ui/Navbar";
 import Footer from "@/components/ui/Footer";
 import EventGallery, { type GalleryImage } from "@/components/sections/EventGallery";
 
-// [À VALIDER : photos de l'événement et de la remise du trophée — fournies séparément]
 const galleryImages: GalleryImage[] = [
-  { alt: "L'équipe Thalès Informatique à Sage Future for Partners Amsterdam 2026", caption: "L'équipe Thalès Informatique sur place" },
-  { alt: "Remise du trophée Africa Partner of the Year", caption: "Remise du trophée Africa Partner of the Year" },
-  { alt: "Keynote d'ouverture de Sage Future for Partners", caption: "Keynote d'ouverture" },
-  { alt: "Networking avec les partenaires Sage EMEA", caption: "Networking avec les partenaires Sage EMEA" },
-  { alt: "Sessions et ateliers partenaires au Beurs van Berlage", caption: "Sessions et ateliers partenaires" },
-  { alt: "Thalès Informatique sur la scène Sage Future for Partners", caption: "Sur la scène, trophée en main" },
+  {
+    src: "https://res.cloudinary.com/dmutnjgp8/image/upload/v1796288517/Fa%C3%A7ade_d_un_b%C3%A2timent_historique_%C3%A0_Amsterdam_lors_du_Sage_Future_for_Partners_2026_lfurit.webp",
+    alt: "Façade d'un bâtiment historique à Amsterdam lors du Sage Future for Partners 2026",
+    caption: "Façade d'un bâtiment historique à Amsterdam",
+  },
+  {
+    src: "https://res.cloudinary.com/dmutnjgp8/image/upload/v1796288518/Table_ronde_r%C3%A9unissant_les_intervenants_du_Sage_Future_for_Partners_2026_%C3%A0_Amsterdam_gj12qi.webp",
+    alt: "Table ronde réunissant les intervenants du Sage Future for Partners 2026 à Amsterdam",
+    caption: "Table ronde avec les intervenants",
+  },
+  {
+    src: "https://res.cloudinary.com/dmutnjgp8/image/upload/v1796288516/Pr%C3%A9sentation_sur_sc%C3%A8ne_lors_du_Sage_Future_for_Partners_2026_%C3%A0_Amsterdam_b1inbr.webp",
+    alt: "Présentation sur scène lors du Sage Future for Partners 2026 à Amsterdam",
+    caption: "Présentation sur scène",
+  },
+  {
+    src: "https://res.cloudinary.com/dmutnjgp8/image/upload/v1796288516/Conf%C3%A9rence_internationale_Sage_Future_for_Partners_2026_%C3%A0_Amsterdam_vgekdm.webp",
+    alt: "Conférence internationale Sage Future for Partners 2026 à Amsterdam",
+    caption: "Conférence internationale Sage Future for Partners",
+  },
+  {
+    src: "https://res.cloudinary.com/dmutnjgp8/image/upload/v1796288517/Thal%C3%A8s_Informatique_r%C3%A9compens%C3%A9e_par_le_troph%C3%A9e_Africa_Partner_of_the_Year_2026_de_Sage_ndjn5y.webp",
+    alt: "Thalès Informatique récompensée par le trophée Africa Partner of the Year 2026 de Sage",
+    caption: "Remise du trophée Africa Partner of the Year",
+  },
+  {
+    src: "https://res.cloudinary.com/dmutnjgp8/image/upload/v1796288516/C%C3%A9l%C3%A9bration_du_troph%C3%A9e_Africa_Partner_of_the_Year_2026_remport%C3%A9_par_Thal%C3%A8s_Informatique_org90t.webp",
+    alt: "Célébration du trophée Africa Partner of the Year 2026 remporté par Thalès Informatique",
+    caption: "Célébration de la victoire",
+  },
+  {
+    src: "https://res.cloudinary.com/dmutnjgp8/image/upload/v1796288516/Soir%C3%A9e_networking_des_partenaires_Sage_lors_du_Sage_Future_for_Partners_2026_mobxx8.webp",
+    alt: "Soirée networking des partenaires Sage lors du Sage Future for Partners 2026",
+    caption: "Soirée networking des partenaires",
+  },
 ];
 
 const fadeUp = {
