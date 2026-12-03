@@ -24,20 +24,6 @@ type EventItem = {
 
 const events: EventItem[] = [
   {
-    title: "Sage Africa Tour Casablanca 2026",
-    subtitle: "IA & facturation électronique : prenez une longueur d'avance.",
-    dateLabel: "Mardi 8 décembre 2026",
-    timeLabel: "14h30 – 18h00",
-    location: "Le Carré d'Or, Casablanca",
-    category: "evenement",
-    past: false,
-    teaser: false,
-    color: "bg-cta",
-    image: "https://res.cloudinary.com/dmutnjgp8/image/upload/v1795193890/le-carre-dor-1_yr45pd.webp",
-    ctaLabel: "Je réserve ma place",
-    href: "/lp/sage-africa-tour",
-  },
-  {
     title: "Sage Future for Partners Amsterdam 2026",
     subtitle: "Thalès Informatique y a reçu le trophée Africa Partner of the Year.",
     dateLabel: "09 au 11 novembre 2026",
@@ -60,7 +46,7 @@ const events: EventItem[] = [
     href: "/evenements/gitex-africa-morocco-2026",
   },
   {
-    title: "Stratégie RH & SIRH : soutenir la croissance",
+    title: "Comment la stratégie RH et le SIRH soutiennent la croissance des entreprises",
     subtitle: "En partenariat avec Sage, Factorial et Héliolys.",
     dateLabel: "13 mai 2026",
     location: "Hôtel Onomo, Casablanca",
@@ -71,7 +57,7 @@ const events: EventItem[] = [
     href: "/evenements/strategie-rh-sirh-croissance",
   },
   {
-    title: "Sage 100 Expérience Édition",
+    title: "Sage 100 Expérience Édition : votre solution réinventée",
     subtitle: "Votre solution de gestion, réinventée.",
     dateLabel: "09 septembre 2026",
     location: "En ligne",
@@ -82,7 +68,7 @@ const events: EventItem[] = [
     href: "/evenements/webinaire-sage-100-experience",
   },
   {
-    title: "Optimisez votre clôture comptable avec l'IA",
+    title: "Webinaire : Optimisez votre clôture comptable avec l'IA",
     subtitle: "120 places disponibles.",
     dateLabel: "18 juin 2026",
     location: "Zoom",
@@ -92,7 +78,7 @@ const events: EventItem[] = [
     color: "bg-blue-600",
   },
   {
-    title: "Forum ERP Casablanca",
+    title: "Forum ERP Casablanca : L'avenir de la gestion d'entreprise",
     subtitle: "L'avenir de la gestion d'entreprise.",
     dateLabel: "25 juin 2026",
     location: "Hôtel Sofitel, Casablanca",
@@ -102,7 +88,7 @@ const events: EventItem[] = [
     color: "bg-violet-600",
   },
   {
-    title: "Pilotage de la performance avec les tableaux de bord BI",
+    title: "Atelier : Pilotage de la performance avec les tableaux de bord BI",
     subtitle: "30 places limitées.",
     dateLabel: "10 juillet 2026",
     location: "Thalès Informatique, Casablanca",

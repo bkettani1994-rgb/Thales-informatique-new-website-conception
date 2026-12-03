@@ -9,20 +9,6 @@ import Footer from "@/components/ui/Footer";
 
 const events = [
   {
-    date: { day: "08", month: "Déc", year: "2026" },
-    title: "Sage Africa Tour Casablanca 2026",
-    format: "IA & facturation électronique",
-    formatIcon: Users,
-    seats: "Mardi 8 décembre 2026 · 14h30 – 18h00",
-    location: "Le Carré d'Or, Casablanca",
-    color: "bg-cta",
-    tag: "À venir",
-    tagColor: "bg-blue-50 text-blue-700",
-    past: false,
-    teaser: false,
-    href: "/lp/sage-africa-tour",
-  },
-  {
     date: { day: "09", month: "Nov", year: "2026" },
     title: "Sage Future for Partners Amsterdam 2026",
     format: "Conférence internationale partenaires Sage",
@@ -170,7 +156,7 @@ export default function EvenementsClient() {
           >
             <h2 className="text-2xl font-bold text-primary mb-2">À venir</h2>
             <p className="text-sm text-secondary mb-8 max-w-xl">
-              Réservez votre place dès maintenant, ou découvrez les prochains rendez-vous à venir.
+              Notre prochain agenda se prépare — les détails seront bientôt révélés.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-4">
               {upcoming.map((event, i) => {
