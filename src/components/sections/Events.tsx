@@ -46,6 +46,7 @@ const events: EventItem[] = [
     past: true,
     teaser: false,
     color: "bg-amber-500",
+    image: "https://res.cloudinary.com/dmutnjgp8/image/upload/v1796288516/Pr%C3%A9sentation_sur_sc%C3%A8ne_lors_du_Sage_Future_for_Partners_2026_%C3%A0_Amsterdam_b1inbr.webp",
     href: "/evenements/sage-future-for-partners",
   },
   {
@@ -57,6 +58,7 @@ const events: EventItem[] = [
     past: true,
     teaser: false,
     color: "bg-slate-500",
+    image: "https://res.cloudinary.com/dmutnjgp8/image/upload/v1781604816/10_odcrxf.jpg",
     href: "/evenements/gitex-africa-morocco-2026",
   },
   {
@@ -68,6 +70,7 @@ const events: EventItem[] = [
     past: true,
     teaser: false,
     color: "bg-teal-600",
+    image: "https://res.cloudinary.com/dmutnjgp8/image/upload/v1781598299/3_u5sutq.jpg",
     href: "/evenements/strategie-rh-sirh-croissance",
   },
   {
