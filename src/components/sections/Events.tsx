@@ -236,7 +236,8 @@ export default function Events() {
                     ) : (
                       <div className={`absolute inset-0 ${event.color}`} />
                     )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/40 to-cta/10" />
+                    <div className="absolute inset-0 bg-primary/25 mix-blend-multiply" />
 
                     <span
                       className={`absolute top-4 left-4 text-xs font-bold px-3 py-1.5 rounded-full ${
