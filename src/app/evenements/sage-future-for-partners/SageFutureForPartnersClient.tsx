@@ -119,7 +119,7 @@ export default function SageFutureForPartnersClient() {
       {/* Intro */}
       <section className="py-16" ref={introRef}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div variants={fadeUp} initial="hidden" animate={introInView ? "visible" : "hidden"} className="max-w-3xl">
+          <motion.div variants={fadeUp} initial="hidden" animate={introInView ? "visible" : "hidden"} className="max-w-3xl lg:mx-auto lg:text-center">
             <h2 className="text-2xl font-bold text-primary mb-5">Trois jours au cœur de l&apos;écosystème Sage</h2>
             <p className="text-secondary leading-relaxed mb-4">
               Du 9 au 11 novembre 2026, Thalès Informatique a participé à Sage Future for Partners, la conférence qui
@@ -169,7 +169,7 @@ export default function SageFutureForPartnersClient() {
       {/* Highlights */}
       <section className="py-16 bg-white" ref={recapRef}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div variants={fadeUp} initial="hidden" animate={recapInView ? "visible" : "hidden"} className="mb-10">
+          <motion.div variants={fadeUp} initial="hidden" animate={recapInView ? "visible" : "hidden"} className="mb-10 lg:max-w-2xl lg:mx-auto lg:text-center">
             <h2 className="text-2xl font-bold text-primary mb-2">Ce qu&apos;il fallait retenir</h2>
             <p className="text-secondary">Les temps forts de notre participation</p>
           </motion.div>
@@ -177,7 +177,7 @@ export default function SageFutureForPartnersClient() {
             variants={stagger}
             initial="hidden"
             animate={recapInView ? "visible" : "hidden"}
-            className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl"
+            className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl lg:mx-auto"
           >
             {highlights.map((item) => (
               <motion.div key={item} variants={fadeUp} className="flex items-start gap-3 p-4 bg-bg-base rounded-xl border border-border">
