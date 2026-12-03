@@ -24,6 +24,20 @@ type EventItem = {
 
 const events: EventItem[] = [
   {
+    title: "Sage Africa Tour Casablanca 2026",
+    subtitle: "IA & facturation électronique : prenez une longueur d'avance.",
+    dateLabel: "Mardi 8 décembre 2026",
+    timeLabel: "14h30 – 18h00",
+    location: "Le Carré d'Or, Casablanca",
+    category: "evenement",
+    past: false,
+    teaser: false,
+    color: "bg-cta",
+    image: "https://res.cloudinary.com/dmutnjgp8/image/upload/v1795193890/le-carre-dor-1_yr45pd.webp",
+    ctaLabel: "S'inscrire",
+    href: "/lp/sage-africa-tour",
+  },
+  {
     title: "Sage Future for Partners Amsterdam 2026",
     subtitle: "Thalès Informatique y a reçu le trophée Africa Partner of the Year.",
     dateLabel: "09 au 11 novembre 2026",
