@@ -254,18 +254,18 @@ export default function Events() {
 
                   {/* Content */}
                   <div className="p-5 flex flex-col flex-1">
-                    <p className="text-sm text-secondary mb-4 leading-relaxed">{event.subtitle}</p>
+                    <p className="text-sm text-secondary mb-4 leading-relaxed line-clamp-2 min-h-[2.5rem]">{event.subtitle}</p>
 
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-secondary mb-5 pb-5 border-b border-slate-100">
+                    <div className="flex flex-col gap-1.5 text-xs text-secondary mb-5 pb-5 border-b border-slate-100">
                       <span className="flex items-center gap-1.5">
                         <Calendar size={13} className="text-slate-400 shrink-0" /> {event.dateLabel}
                       </span>
                       {event.timeLabel && (
-                        <span className="flex items-center gap-1.5 pl-4 border-l border-slate-200">
+                        <span className="flex items-center gap-1.5">
                           <Clock size={13} className="text-slate-400 shrink-0" /> {event.timeLabel}
                         </span>
                       )}
-                      <span className="flex items-center gap-1.5 pl-4 border-l border-slate-200">
+                      <span className="flex items-center gap-1.5">
                         <MapPin size={13} className="text-slate-400 shrink-0" /> {event.location}
                       </span>
                     </div>
