@@ -97,9 +97,6 @@ export default function ProblemSolution() {
                   <row.defi.icon size={17} className="text-slate-300" />
                 </div>
                 <div>
-                  <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">
-                    Défi {String(i + 1).padStart(2, "0")}
-                  </p>
                   <p className="font-bold text-white text-sm mb-1">{row.defi.title}</p>
                   <p className="hidden md:block text-slate-400 text-xs leading-relaxed">{row.defi.desc}</p>
                 </div>
@@ -111,9 +108,6 @@ export default function ProblemSolution() {
                   <row.solution.icon size={17} className="text-white" />
                 </div>
                 <div>
-                  <p className="text-[10px] font-bold text-white/70 uppercase tracking-widest mb-1">
-                    Solution {String(i + 1).padStart(2, "0")}
-                  </p>
                   <p className="font-bold text-white text-sm mb-1">{row.solution.title}</p>
                   <p className="hidden md:block text-white/80 text-xs leading-relaxed">{row.solution.desc}</p>
                 </div>
