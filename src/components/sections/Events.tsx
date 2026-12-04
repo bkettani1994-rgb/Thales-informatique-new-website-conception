@@ -248,7 +248,9 @@ export default function Events() {
                     </span>
 
                     <div className="absolute bottom-5 left-5 right-5">
-                      <h3 className="text-white text-lg sm:text-xl font-bold leading-tight mb-2.5 line-clamp-2 min-h-[2.5rem] sm:min-h-[3rem]">{event.title}</h3>
+                      <div className="flex items-end min-h-[2.5rem] sm:min-h-[3rem] mb-2.5">
+                        <h3 className="text-white text-lg sm:text-xl font-bold leading-tight line-clamp-2">{event.title}</h3>
+                      </div>
                       <span className="block w-10 h-1 bg-cta rounded-full" />
                     </div>
                   </div>
