@@ -126,19 +126,45 @@ const guides: Guide[] = [
   },
 ];
 
+function isMoroccanPhone(phone: string) {
+  const clean = phone.replace(/[\s.-]/g, "");
+  return /^(0[5-7]\d{8}|\+212[5-7]\d{8})$/.test(clean);
+}
+
+const FONCTIONS = ["Dirigeant / DG", "DAF / RAF", "DSI", "DRH", "Expert-comptable", "Autre"];
+
 function DownloadModal({ guideTitle, onClose }: { guideTitle: string; onClose: () => void }) {
   const [email, setEmail] = useState("");
   const [name, setName] = useState("");
+  const [telephone, setTelephone] = useState("");
+  const [fonction, setFonction] = useState("");
+  const [entreprise, setEntreprise] = useState("");
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setErrorMsg("");
+
+    if (!entreprise.trim()) {
+      setErrorMsg("Merci d'indiquer votre entreprise.");
+      return;
+    }
+    if (!fonction) {
+      setErrorMsg("Merci de sélectionner votre fonction.");
+      return;
+    }
+    if (!isMoroccanPhone(telephone)) {
+      setErrorMsg("Merci d'indiquer un numéro marocain valide (06, 07, 05 ou +212).");
+      return;
+    }
+
     setLoading(true);
     try {
       await fetch(process.env.NEXT_PUBLIC_GOOGLE_SHEET_GUIDES_URL!, {
         method: "POST",
-        body: JSON.stringify({ email, nom: name, guide: guideTitle }),
+        body: JSON.stringify({ email, nom: name, telephone, fonction, entreprise, guide: guideTitle }),
       });
     } catch (_) {
       // silently ignore network errors — still show confirmation
@@ -176,20 +202,49 @@ function DownloadModal({ guideTitle, onClose }: { guideTitle: string; onClose: (
             <form onSubmit={handleSubmit} className="space-y-3">
               <input
                 type="text"
-                placeholder="Votre nom et prénom"
+                placeholder="Nom et prénom"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 required
                 className="w-full px-4 py-3 rounded-lg border border-border text-sm focus:outline-none focus:border-cta"
               />
               <input
+                type="tel"
+                placeholder="Téléphone"
+                value={telephone}
+                onChange={(e) => setTelephone(e.target.value)}
+                required
+                className="w-full px-4 py-3 rounded-lg border border-border text-sm focus:outline-none focus:border-cta"
+              />
+              <input
                 type="email"
-                placeholder="Votre email professionnel"
+                placeholder="Email professionnel"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
                 className="w-full px-4 py-3 rounded-lg border border-border text-sm focus:outline-none focus:border-cta"
               />
+              <select
+                aria-label="Votre fonction"
+                value={fonction}
+                onChange={(e) => setFonction(e.target.value)}
+                required
+                className="w-full px-4 py-3 rounded-lg border border-border text-sm focus:outline-none focus:border-cta text-secondary"
+              >
+                <option value="">Fonction</option>
+                {FONCTIONS.map((f) => <option key={f} value={f}>{f}</option>)}
+              </select>
+              <input
+                type="text"
+                placeholder="Entreprise"
+                value={entreprise}
+                onChange={(e) => setEntreprise(e.target.value)}
+                required
+                className="w-full px-4 py-3 rounded-lg border border-border text-sm focus:outline-none focus:border-cta"
+              />
+              {errorMsg && (
+                <p className="text-xs text-red-500 text-center">{errorMsg}</p>
+              )}
               <button
                 type="submit"
                 disabled={loading}
