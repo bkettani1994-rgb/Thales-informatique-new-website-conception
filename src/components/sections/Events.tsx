@@ -48,36 +48,6 @@ const events: EventItem[] = [
     href: "/evenements/strategie-rh-sirh-croissance",
   },
   {
-    title: "Webinaire : Optimisez votre clôture comptable avec l'IA",
-    subtitle: "120 places disponibles.",
-    dateLabel: "18 juin 2026",
-    location: "Zoom",
-    category: "webinaire",
-    past: false,
-    teaser: true,
-    color: "bg-blue-600",
-  },
-  {
-    title: "Forum ERP Casablanca : L'avenir de la gestion d'entreprise",
-    subtitle: "L'avenir de la gestion d'entreprise.",
-    dateLabel: "25 juin 2026",
-    location: "Hôtel Sofitel, Casablanca",
-    category: "evenement",
-    past: false,
-    teaser: true,
-    color: "bg-violet-600",
-  },
-  {
-    title: "Atelier : Pilotage de la performance avec les tableaux de bord BI",
-    subtitle: "30 places limitées.",
-    dateLabel: "10 juillet 2026",
-    location: "Thalès Informatique, Casablanca",
-    category: "atelier",
-    past: false,
-    teaser: true,
-    color: "bg-emerald-600",
-  },
-  {
     title: "Sage 100 Expérience Édition : votre solution réinventée",
     subtitle: "Votre solution de gestion, réinventée.",
     dateLabel: "09 septembre 2026",
@@ -131,6 +101,9 @@ export default function Events() {
   const trackRef = useRef<HTMLDivElement>(null);
 
   const items = filter === "tous" ? events : events.filter((e) => e.category === filter);
+  const availableFilters = filters.filter(
+    (f) => f.key === "tous" || events.some((e) => e.category === f.key)
+  );
 
   useEffect(() => {
     const update = () => {
@@ -191,7 +164,7 @@ export default function Events() {
         {/* Filters + CTA */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
           <div className="flex flex-wrap gap-2">
-            {filters.map((f) => (
+            {availableFilters.map((f) => (
               <button
                 key={f.key}
                 onClick={() => setFilter(f.key)}
