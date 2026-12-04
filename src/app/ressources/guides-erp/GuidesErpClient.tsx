@@ -131,8 +131,6 @@ function isMoroccanPhone(phone: string) {
   return /^(0[5-7]\d{8}|\+212[5-7]\d{8})$/.test(clean);
 }
 
-const FONCTIONS = ["Dirigeant / DG", "DAF / RAF", "DSI", "DRH", "Expert-comptable", "Autre"];
-
 function DownloadModal({ guideTitle, onClose }: { guideTitle: string; onClose: () => void }) {
   const [email, setEmail] = useState("");
   const [name, setName] = useState("");
@@ -151,8 +149,8 @@ function DownloadModal({ guideTitle, onClose }: { guideTitle: string; onClose: (
       setErrorMsg("Merci d'indiquer votre entreprise.");
       return;
     }
-    if (!fonction) {
-      setErrorMsg("Merci de sélectionner votre fonction.");
+    if (!fonction.trim()) {
+      setErrorMsg("Merci d'indiquer votre fonction.");
       return;
     }
     if (!isMoroccanPhone(telephone)) {
@@ -224,16 +222,14 @@ function DownloadModal({ guideTitle, onClose }: { guideTitle: string; onClose: (
                 required
                 className="w-full px-4 py-3 rounded-lg border border-border text-sm focus:outline-none focus:border-cta"
               />
-              <select
-                aria-label="Votre fonction"
+              <input
+                type="text"
+                placeholder="Fonction"
                 value={fonction}
                 onChange={(e) => setFonction(e.target.value)}
                 required
-                className="w-full px-4 py-3 rounded-lg border border-border text-sm focus:outline-none focus:border-cta text-secondary"
-              >
-                <option value="">Fonction</option>
-                {FONCTIONS.map((f) => <option key={f} value={f}>{f}</option>)}
-              </select>
+                className="w-full px-4 py-3 rounded-lg border border-border text-sm focus:outline-none focus:border-cta"
+              />
               <input
                 type="text"
                 placeholder="Entreprise"
