@@ -112,7 +112,7 @@ function FadeIn({ children, delay = 0, className }: { children: React.ReactNode;
 }
 
 // Inscriptions complètes pour cette édition : passer à true pour rouvrir le formulaire.
-const REGISTRATIONS_OPEN = false;
+const REGISTRATIONS_OPEN = true;
 
 /* ─────────────────────────────────────────────────────────
    Données
