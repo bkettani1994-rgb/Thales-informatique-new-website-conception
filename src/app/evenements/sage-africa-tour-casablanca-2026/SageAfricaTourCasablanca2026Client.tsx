@@ -9,12 +9,36 @@ import Footer from "@/components/ui/Footer";
 import EventGallery, { type GalleryImage } from "@/components/sections/EventGallery";
 
 const galleryImages: GalleryImage[] = [
-  { alt: "Accueil des participants à Sage Africa Tour Casablanca 2026", caption: "Accueil & café de bienvenue" },
-  { alt: "Plénière sur l'IA et la facturation électronique à Sage Africa Tour", caption: "Plénière IA & facturation électronique" },
-  { alt: "Ateliers thématiques au choix lors de Sage Africa Tour Casablanca 2026", caption: "Ateliers thématiques au choix" },
-  { alt: "Démonstration des solutions Sage 100 et Factorial RH", caption: "Démonstrations en direct" },
-  { alt: "Échanges entre participants et équipe Thalès Informatique", caption: "Échanges avec nos experts et partenaires" },
-  { alt: "Cocktail de clôture et networking à Sage Africa Tour Casablanca 2026", caption: "Cocktail de clôture & networking" },
+  {
+    src: "https://res.cloudinary.com/dmutnjgp8/image/upload/v1796917185/01_Sage_Africa_Tour_Arrivee_Carre_dOr_t0vvmk.webp",
+    alt: "Arrivée des participants au Carré d'Or pour Sage Africa Tour Casablanca 2026",
+    caption: "Arrivée au Carré d'Or",
+  },
+  {
+    src: "https://res.cloudinary.com/dmutnjgp8/image/upload/v1796917185/02_Sage_Africa_Tour_Accueil_tixmcq.webp",
+    alt: "Accueil des participants lors de Sage Africa Tour Casablanca 2026",
+    caption: "Accueil des participants",
+  },
+  {
+    src: "https://res.cloudinary.com/dmutnjgp8/image/upload/v1796917184/03_Sage_Africa_Tour_Networking_fpomou.webp",
+    alt: "Networking entre participants lors de Sage Africa Tour Casablanca 2026",
+    caption: "Networking",
+  },
+  {
+    src: "https://res.cloudinary.com/dmutnjgp8/image/upload/v1796917185/04_Sage_Africa_Tour_Keynote_Franck_Hourdin_msf26h.webp",
+    alt: "Keynote de Franck Hourdin lors de Sage Africa Tour Casablanca 2026",
+    caption: "Keynote de Franck Hourdin",
+  },
+  {
+    src: "https://res.cloudinary.com/dmutnjgp8/image/upload/v1796917184/05_Sage_Africa_Tour_Facturation_electronique_DGI_m5shou.webp",
+    alt: "Plénière sur la facturation électronique et la réforme DGI à Sage Africa Tour Casablanca 2026",
+    caption: "Plénière facturation électronique & DGI",
+  },
+  {
+    src: "https://res.cloudinary.com/dmutnjgp8/image/upload/v1796917185/06_Sage_Africa_Tour_Photocall_s5knuv.webp",
+    alt: "Photocall de Sage Africa Tour Casablanca 2026",
+    caption: "Photocall",
+  },
 ];
 
 const fadeUp = {
@@ -131,7 +155,7 @@ export default function SageAfricaTourCasablanca2026Client() {
       <EventGallery
         images={galleryImages}
         title="Notre événement en images"
-        subtitle="Les photos de Sage Africa Tour Casablanca 2026 seront bientôt ajoutées."
+        subtitle="Quelques moments forts de Sage Africa Tour Casablanca 2026."
       />
 
       {/* CTA */}
