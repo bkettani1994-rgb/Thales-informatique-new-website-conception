@@ -9,6 +9,19 @@ import Footer from "@/components/ui/Footer";
 
 const events = [
   {
+    date: { day: "08", month: "Déc", year: "2026" },
+    title: "Sage Africa Tour Casablanca 2026",
+    format: "Événement présentiel",
+    formatIcon: Users,
+    seats: "Mardi 08 décembre 2026 · 14h30 – 18h00",
+    location: "Le Carré d'Or, Casablanca",
+    color: "bg-cta",
+    tag: "IA & Facturation électronique",
+    tagColor: "bg-blue-50 text-blue-700",
+    past: true,
+    href: "/evenements/sage-africa-tour-casablanca-2026",
+  },
+  {
     date: { day: "09", month: "Nov", year: "2026" },
     title: "Sage Future for Partners Amsterdam 2026",
     format: "Conférence internationale partenaires Sage",
