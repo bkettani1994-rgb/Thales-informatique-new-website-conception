@@ -88,7 +88,7 @@ export default function SageAfricaTourCasablanca2026Client() {
       {/* Intro */}
       <section className="py-16" ref={introRef}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div variants={fadeUp} initial="hidden" animate={introInView ? "visible" : "hidden"} className="max-w-3xl">
+          <motion.div variants={fadeUp} initial="hidden" animate={introInView ? "visible" : "hidden"} className="max-w-3xl lg:mx-auto lg:text-center">
             <h2 className="text-2xl font-bold text-primary mb-5">Un après-midi dédié à l&apos;IA et à la facturation électronique</h2>
             <p className="text-secondary leading-relaxed mb-4">
               Le 8 décembre 2026, Thalès Informatique a organisé Sage Africa Tour Casablanca au Carré d&apos;Or, un événement
@@ -107,7 +107,7 @@ export default function SageAfricaTourCasablanca2026Client() {
       {/* Highlights */}
       <section className="py-16 bg-white" ref={recapRef}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div variants={fadeUp} initial="hidden" animate={recapInView ? "visible" : "hidden"} className="mb-10">
+          <motion.div variants={fadeUp} initial="hidden" animate={recapInView ? "visible" : "hidden"} className="mb-10 lg:max-w-2xl lg:mx-auto lg:text-center">
             <h2 className="text-2xl font-bold text-primary mb-2">Ce qu&apos;il fallait retenir</h2>
             <p className="text-secondary">Les temps forts de notre événement</p>
           </motion.div>
@@ -115,7 +115,7 @@ export default function SageAfricaTourCasablanca2026Client() {
             variants={stagger}
             initial="hidden"
             animate={recapInView ? "visible" : "hidden"}
-            className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl"
+            className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl lg:mx-auto"
           >
             {highlights.map((item) => (
               <motion.div key={item} variants={fadeUp} className="flex items-start gap-3 p-4 bg-bg-base rounded-xl border border-border">
