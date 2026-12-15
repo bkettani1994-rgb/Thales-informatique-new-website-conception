@@ -233,11 +233,38 @@ function HeroBarsIllustration() {
   );
 }
 
+const HERO_BG_DESKTOP =
+  "https://res.cloudinary.com/dmutnjgp8/image/upload/v1797354011/R%C3%A9forme_de_l_IR_2027___anticipez_sereinement_Thales_Informatique_jyieyv.webp";
+const HERO_BG_MOBILE =
+  "https://res.cloudinary.com/dmutnjgp8/image/upload/v1797354019/R%C3%A9forme_de_l_IR_2027___votre_paie_%C3%A9volue_Thales_Informatique_rdf2mc.webp";
+
 function Hero() {
   const { scrollToForm } = useIr2027();
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-primary via-primary to-cta" id="hero">
+    <section className="relative isolate overflow-hidden bg-primary" id="hero">
+      {/* Bannière — versions séparées mobile/desktop pour ne charger que l'image utile */}
+      <div
+        aria-hidden="true"
+        className="block lg:hidden absolute inset-0 bg-cover bg-center"
+        style={{ backgroundImage: `url('${HERO_BG_MOBILE}')` }}
+      />
+      <div
+        aria-hidden="true"
+        className="hidden lg:block absolute inset-0 bg-cover bg-center"
+        style={{ backgroundImage: `url('${HERO_BG_DESKTOP}')` }}
+      />
+
+      {/* Voile de lisibilité au-dessus de la bannière */}
+      <div
+        aria-hidden="true"
+        className="block lg:hidden absolute inset-0 bg-gradient-to-b from-primary/95 via-primary/80 to-primary/60"
+      />
+      <div
+        aria-hidden="true"
+        className="hidden lg:block absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/75 to-primary/35"
+      />
+
       <div
         className="absolute inset-0 opacity-[0.07]"
         style={{
