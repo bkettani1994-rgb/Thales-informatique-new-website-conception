@@ -175,20 +175,22 @@ function DisclaimerBar() {
           style={{ clipPath: "polygon(0 0, 100% 0, 0 100%)" }}
         />
 
-        <div className="relative flex items-center gap-3 sm:gap-4 px-4 sm:px-5 py-3 sm:py-3.5 pr-10">
-          <span className="shrink-0 w-9 h-9 rounded-xl bg-accent/15 flex items-center justify-center">
-            <Megaphone size={17} className="text-cta" aria-hidden="true" />
+        <div className="relative flex items-center gap-2.5 lg:gap-4 px-3 sm:px-5 py-2.5 lg:py-3.5 pr-9">
+          <span className="shrink-0 w-7 h-7 lg:w-9 lg:h-9 rounded-lg lg:rounded-xl bg-accent/15 flex items-center justify-center">
+            <Megaphone size={15} className="text-cta lg:hidden" aria-hidden="true" />
+            <Megaphone size={17} className="hidden lg:block text-cta" aria-hidden="true" />
           </span>
 
-          <div className="flex flex-col sm:flex-row sm:items-center gap-x-3 gap-y-0.5 min-w-0">
-            <p className="text-sm font-bold text-primary leading-snug">
-              Loi de Finances 2027 n° {REFORM_STATUS.loiNumero} adoptée le {REFORM_STATUS.dateAdoption}
-            </p>
-            <span className="hidden sm:block w-px h-5 bg-slate-300 shrink-0" aria-hidden="true" />
-            <p className="text-xs sm:text-sm text-secondary leading-snug">
-              En attente de publication au Bulletin officiel. Les chiffres présentés sont provisoires.
-            </p>
-          </div>
+          <p className="text-[11px] sm:text-xs lg:text-sm text-primary leading-snug lg:whitespace-nowrap min-w-0">
+            <span className="font-bold">
+              <span className="hidden lg:inline">
+                Loi de Finances 2027 n° {REFORM_STATUS.loiNumero} adoptée le {REFORM_STATUS.dateAdoption}
+              </span>
+              <span className="lg:hidden">Loi de Finances 2027 n° {REFORM_STATUS.loiNumero} adoptée le 7 déc. 2026</span>
+            </span>
+            <span className="hidden lg:inline text-secondary"> · en attente de publication au BO, chiffres provisoires.</span>
+            <span className="lg:hidden text-secondary"> — en attente du BO, chiffres provisoires.</span>
+          </p>
         </div>
 
         <button
