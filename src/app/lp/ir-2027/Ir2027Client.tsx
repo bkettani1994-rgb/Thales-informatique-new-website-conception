@@ -196,43 +196,6 @@ const heroTrustItems = [
   { icon: Cog, text: "Paramétrage Sage Paie & Factorial" },
 ];
 
-function HeroBarsIllustration() {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-40px" });
-  const reduced = useReducedMotion();
-  const bars = [
-    { label: "10 %", height: 34, color: "bg-accent" },
-    { label: "20 %", height: 62, color: "bg-white" },
-    { label: "30 %*", height: 92, color: "bg-cta-hover" },
-  ];
-
-  return (
-    <div ref={ref} className="relative bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-6 sm:p-7 w-full max-w-sm mx-auto lg:mx-0">
-      <div className="flex items-center justify-between mb-5">
-        <p className="text-white/70 text-xs font-semibold uppercase tracking-widest">Barème cible IR</p>
-        <span className="text-[10px] font-bold text-signal bg-white/90 rounded-full px-2 py-0.5">Provisoire</span>
-      </div>
-      <div className="flex items-end justify-between gap-3 h-32 mb-4">
-        {bars.map((b, i) => (
-          <div key={b.label} className="flex-1 flex flex-col items-center justify-end h-full">
-            <motion.div
-              initial={reduced ? false : { height: 0 }}
-              animate={inView ? { height: `${b.height}%` } : {}}
-              transition={{ duration: 0.8, delay: 0.15 + i * 0.15, ease: "easeOut" }}
-              className={`w-full rounded-t-lg ${b.color}`}
-              style={reduced ? { height: `${b.height}%` } : undefined}
-            />
-            <span className="text-white text-xs font-bold mt-2">{b.label}</span>
-          </div>
-        ))}
-      </div>
-      <p className="text-white/50 text-[10px] leading-relaxed">
-        *Taux marginal cible — atteint progressivement d&apos;ici 2030-2031 (37 % en 2027).
-      </p>
-    </div>
-  );
-}
-
 const HERO_BG_DESKTOP =
   "https://res.cloudinary.com/dmutnjgp8/image/upload/v1797354011/R%C3%A9forme_de_l_IR_2027___anticipez_sereinement_Thales_Informatique_jyieyv.webp";
 const HERO_BG_MOBILE =
@@ -242,74 +205,41 @@ function Hero() {
   const { scrollToForm } = useIr2027();
 
   return (
-    <section className="relative isolate overflow-hidden bg-primary" id="hero">
-      {/* Bannière — versions séparées mobile/desktop pour ne charger que l'image utile */}
-      <div
-        aria-hidden="true"
-        className="block lg:hidden absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: `url('${HERO_BG_MOBILE}')` }}
+    <section className="bg-primary" id="hero">
+      {/* Bannière — image seule, sans recadrage : la hauteur de la section suit la hauteur réelle de l'image */}
+      <img
+        src={HERO_BG_MOBILE}
+        alt="Réforme de l'IR 2027 : votre paie évolue — Thalès Informatique"
+        width={1080}
+        height={1350}
+        className="block lg:hidden w-full h-auto"
       />
-      <div
-        aria-hidden="true"
-        className="hidden lg:block absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: `url('${HERO_BG_DESKTOP}')` }}
-      />
-
-      {/* Voile de lisibilité au-dessus de la bannière */}
-      <div
-        aria-hidden="true"
-        className="block lg:hidden absolute inset-0 bg-gradient-to-b from-primary/95 via-primary/80 to-primary/60"
-      />
-      <div
-        aria-hidden="true"
-        className="hidden lg:block absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/75 to-primary/35"
+      <img
+        src={HERO_BG_DESKTOP}
+        alt="Réforme de l'IR 2027 : anticipez sereinement — Thalès Informatique"
+        width={1920}
+        height={773}
+        className="hidden lg:block w-full h-auto"
       />
 
-      <div
-        className="absolute inset-0 opacity-[0.07]"
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(255,255,255,0.4) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.4) 1px, transparent 1px)",
-          backgroundSize: "44px 44px",
-        }}
-        aria-hidden="true"
-      />
-      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 py-16 lg:py-24">
-        <div className="grid lg:grid-cols-2 gap-10 lg:gap-12 items-center">
-          <FadeIn>
-            <span className="inline-flex items-center gap-2 bg-white/10 border border-white/20 text-white text-[11px] font-bold uppercase tracking-widest rounded-full px-4 py-1.5 mb-5">
-              Loi de Finances 2027 · Réforme de l&apos;IR
-            </span>
-            <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-white leading-tight mb-5">
-              L&apos;impôt sur le revenu change en 2027.{" "}
-              <span className="text-accent">Votre paie doit changer avec lui.</span>
-            </h1>
-            <p className="text-lg text-white/80 leading-relaxed mb-6 max-w-xl">
-              Seuil d&apos;exonération relevé, nouveau barème à trois tranches, frais professionnels revalorisés,
-              indemnités progressivement imposables : la réforme de l&apos;IR prévue par la Loi de Finances 2027
-              va transformer le bulletin de paie de vos salariés. Thalès Informatique vous aide à anticiper.
-            </p>
-            <div>
-              <button
-                onClick={() => scrollToForm("hero")}
-                className="inline-flex items-center gap-2 bg-cta text-white font-bold px-7 py-4 rounded-xl hover:bg-cta-hover transition-colors duration-200 cursor-pointer"
-              >
-                Demander un accompagnement <ArrowRight size={18} aria-hidden="true" />
-              </button>
-            </div>
-            <ul className="flex flex-wrap gap-x-6 gap-y-2 mt-6">
-              {heroTrustItems.map((t) => (
-                <li key={t.text} className="flex items-center gap-1.5 text-xs font-medium text-white/70">
-                  <t.icon size={14} className="text-accent" aria-hidden="true" /> {t.text}
-                </li>
-              ))}
-            </ul>
-          </FadeIn>
-
-          <FadeIn delay={0.15}>
-            <HeroBarsIllustration />
-          </FadeIn>
-        </div>
+      {/* Contenu conservé pour le référencement et l'accessibilité (la bannière porte déjà le message visuellement) */}
+      <div className="sr-only">
+        <span>Loi de Finances 2027 · Réforme de l&apos;IR</span>
+        <h1>
+          L&apos;impôt sur le revenu change en 2027.{" "}
+          <span>Votre paie doit changer avec lui.</span>
+        </h1>
+        <p>
+          Seuil d&apos;exonération relevé, nouveau barème à trois tranches, frais professionnels revalorisés,
+          indemnités progressivement imposables : la réforme de l&apos;IR prévue par la Loi de Finances 2027
+          va transformer le bulletin de paie de vos salariés. Thalès Informatique vous aide à anticiper.
+        </p>
+        <button onClick={() => scrollToForm("hero")}>Demander un accompagnement</button>
+        <ul>
+          {heroTrustItems.map((t) => (
+            <li key={t.text}>{t.text}</li>
+          ))}
+        </ul>
       </div>
     </section>
   );
