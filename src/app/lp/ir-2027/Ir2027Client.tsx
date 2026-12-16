@@ -645,7 +645,7 @@ function IndemnitesSection() {
               </span>
             </div>
 
-            <div className="relative overflow-hidden bg-gradient-to-br from-white to-accent/10 border border-accent/30 rounded-2xl shadow-lg shadow-black/20 p-6 sm:p-7 lg:ml-5">
+            <div className="relative overflow-hidden bg-white rounded-2xl shadow-lg shadow-black/20 p-6 sm:p-7 lg:ml-5">
               <div
                 aria-hidden="true"
                 className="absolute -bottom-7 -right-7 w-28 h-28 rounded-full pointer-events-none"
