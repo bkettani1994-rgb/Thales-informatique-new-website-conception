@@ -7,7 +7,6 @@ import { motion, AnimatePresence, useInView, useReducedMotion } from "framer-mot
 import {
   ArrowRight,
   ChevronDown,
-  X,
   Loader2,
   Percent,
   TrendingDown,
@@ -165,12 +164,9 @@ function CountUp({ target, suffix = "", duration = 1400 }: { target: number; suf
 ───────────────────────────────────────────────────────── */
 
 function DisclaimerBar() {
-  const [dismissed, setDismissed] = useState(false);
-  if (dismissed) return null;
-
   return (
     <div className="bg-cta">
-      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 py-2 lg:py-2.5 pr-9 sm:pr-10 flex items-center justify-center gap-2 lg:gap-3">
+      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 py-2 lg:py-2.5 flex items-center justify-center gap-2 lg:gap-3">
         <span className="shrink-0 w-6 h-6 lg:w-7 lg:h-7 rounded-full bg-white/15 flex items-center justify-center">
           <Megaphone size={13} className="text-accent lg:hidden" aria-hidden="true" />
           <Megaphone size={14} className="hidden lg:block text-accent" aria-hidden="true" />
@@ -185,14 +181,6 @@ function DisclaimerBar() {
           </span>
           <span className="text-white/90"> — en attente du BO, chiffres provisoires.</span>
         </p>
-
-        <button
-          onClick={() => setDismissed(true)}
-          aria-label="Fermer le bandeau d'information"
-          className="absolute right-3 sm:right-4 lg:right-6 shrink-0 w-5 h-5 flex items-center justify-center text-white/70 hover:text-white transition-colors cursor-pointer"
-        >
-          <X size={14} aria-hidden="true" />
-        </button>
       </div>
     </div>
   );
