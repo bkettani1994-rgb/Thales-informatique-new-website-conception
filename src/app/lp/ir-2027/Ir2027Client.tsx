@@ -393,19 +393,20 @@ function BaremeBarVisual() {
 
 function BaremeSection() {
   return (
-    <section className="py-16 lg:py-20 bg-bg" id="bareme">
+    <section className="py-16 lg:py-20 bg-cta" id="bareme">
       <div className="max-w-5xl mx-auto px-4 sm:px-6">
         <FadeIn>
-          <div className="flex items-center justify-center gap-2 mb-3">
-            <span className="w-8 h-0.5 bg-cta rounded-full" aria-hidden="true" />
-            <p className="text-xs font-bold text-cta uppercase tracking-widest">Le nouveau barème de l&apos;IR</p>
+          <div className="flex items-center justify-center gap-3 mb-3">
+            <span className="w-8 h-0.5 bg-accent rounded-full" aria-hidden="true" />
+            <p className="text-xs font-bold text-accent uppercase tracking-widest">Le nouveau barème de l&apos;IR</p>
+            <span className="w-8 h-0.5 bg-accent rounded-full" aria-hidden="true" />
           </div>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold leading-tight text-center mb-4">
-            <span className="text-primary">Une structure simplifiée</span>
+            <span className="text-white">Une structure simplifiée</span>
             <br />
-            <span className="text-cta">à trois tranches.</span>
+            <span className="text-accent">à trois tranches.</span>
           </h2>
-          <p className="text-secondary leading-relaxed max-w-2xl mx-auto text-center mb-12">
+          <p className="text-white/80 leading-relaxed max-w-2xl mx-auto text-center mb-12">
             Le texte prévoit un barème cible à trois tranches (10 %, 20 %, 30 %). Son taux marginal le plus élevé
             n&apos;atteint toutefois pas 30 % dès 2027 : il baisse progressivement jusqu&apos;en 2030-2031
             (voir la trajectoire ci-dessous).
@@ -413,7 +414,7 @@ function BaremeSection() {
         </FadeIn>
 
         <FadeIn delay={0.1}>
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 mb-10">
+          <div className="bg-white rounded-2xl shadow-lg p-6 sm:p-8 mb-10">
             <p className="text-xs font-bold text-secondary uppercase tracking-widest mb-4">Barème cible — tranches annuelles</p>
             <BaremeBarVisual />
           </div>
@@ -421,20 +422,20 @@ function BaremeSection() {
 
         <FadeIn delay={0.15}>
           <div className="grid sm:grid-cols-2 gap-5">
-            <div className="bg-white rounded-2xl border border-slate-200 p-6">
-              <p className="text-xs font-bold text-secondary uppercase tracking-widest mb-4">Avant (barème actuel)</p>
-              <ul className="space-y-3 text-sm text-primary">
+            <div className="bg-white/10 backdrop-blur-sm rounded-2xl border border-white/20 p-6">
+              <p className="text-xs font-bold text-white/70 uppercase tracking-widest mb-4">Avant (barème actuel)</p>
+              <ul className="space-y-3 text-sm text-white">
                 <li className="flex items-center justify-between gap-3">
-                  <span className="text-secondary">Seuil d&apos;exonération</span>
+                  <span className="text-white/70">Seuil d&apos;exonération</span>
                   <span className="font-bold">{formatNumber(SEUIL_EXONERATION.avant)} DH</span>
                 </li>
                 <li className="flex items-center justify-between gap-3">
-                  <span className="text-secondary">Frais professionnels</span>
+                  <span className="text-white/70">Frais professionnels</span>
                   <span className="font-bold">{FRAIS_PROFESSIONNELS.avantLabel}</span>
                 </li>
               </ul>
             </div>
-            <div className="bg-cta/5 rounded-2xl border-2 border-cta p-6">
+            <div className="bg-white rounded-2xl shadow-lg p-6">
               <p className="text-xs font-bold text-cta uppercase tracking-widest mb-4">Après (barème cible 2027)</p>
               <ul className="space-y-3 text-sm text-primary">
                 <li className="flex items-center justify-between gap-3">
