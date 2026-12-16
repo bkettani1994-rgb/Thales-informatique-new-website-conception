@@ -278,7 +278,7 @@ function ChiffresClesSection() {
 
         <div className="grid sm:grid-cols-3 gap-5">
           <FadeIn delay={0}>
-            <div className="relative overflow-hidden card-hover bg-white rounded-2xl shadow-lg shadow-slate-200/70 h-full p-6 sm:p-7 text-center">
+            <div className="relative overflow-hidden card-hover bg-white rounded-2xl border border-slate-100 shadow-lg shadow-slate-200/70 h-full p-6 sm:p-7 text-center">
               <div
                 aria-hidden="true"
                 className="absolute -bottom-8 -left-8 w-28 h-28 rounded-full pointer-events-none"
@@ -299,7 +299,7 @@ function ChiffresClesSection() {
           </FadeIn>
 
           <FadeIn delay={0.1}>
-            <div className="relative overflow-hidden card-hover bg-white rounded-2xl shadow-lg shadow-slate-200/70 h-full p-6 sm:p-7 text-center">
+            <div className="relative overflow-hidden card-hover bg-white rounded-2xl border border-slate-100 shadow-lg shadow-slate-200/70 h-full p-6 sm:p-7 text-center">
               <div
                 aria-hidden="true"
                 className="absolute -bottom-8 -left-8 w-28 h-28 rounded-full pointer-events-none"
@@ -319,7 +319,7 @@ function ChiffresClesSection() {
           </FadeIn>
 
           <FadeIn delay={0.2}>
-            <div className="relative overflow-hidden card-hover bg-white rounded-2xl shadow-lg shadow-slate-200/70 h-full p-6 sm:p-7 text-center">
+            <div className="relative overflow-hidden card-hover bg-white rounded-2xl border border-slate-100 shadow-lg shadow-slate-200/70 h-full p-6 sm:p-7 text-center">
               <div
                 aria-hidden="true"
                 className="absolute -bottom-8 -left-8 w-28 h-28 rounded-full pointer-events-none"
