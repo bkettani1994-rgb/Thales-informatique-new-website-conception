@@ -167,7 +167,7 @@ function DisclaimerBar() {
 
   return (
     <div className="px-3 sm:px-4 pt-3">
-      <div className="relative max-w-6xl mx-auto overflow-hidden rounded-2xl bg-gradient-to-r from-accent/10 via-white to-accent/5 border border-accent/20 shadow-sm">
+      <div className="relative max-w-3xl mx-auto overflow-hidden rounded-2xl bg-accent/10">
         {/* Accent décoratif */}
         <div
           aria-hidden="true"
@@ -188,8 +188,7 @@ function DisclaimerBar() {
               </span>
               <span className="lg:hidden">Loi de Finances 2027 n° {REFORM_STATUS.loiNumero} adoptée le 7 déc. 2026</span>
             </span>
-            <span className="hidden lg:inline text-secondary"> · en attente de publication au BO, chiffres provisoires.</span>
-            <span className="lg:hidden text-secondary"> — en attente du BO, chiffres provisoires.</span>
+            <span className="text-secondary"> — en attente du BO, chiffres provisoires.</span>
           </p>
         </div>
 
