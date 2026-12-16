@@ -586,32 +586,32 @@ function TimelineSection() {
 
 function IndemnitesSection() {
   return (
-    <section className="relative overflow-hidden py-16 lg:py-20 bg-bg" id="indemnites">
+    <section className="relative overflow-hidden py-16 lg:py-20 bg-cta" id="indemnites">
       {/* Vagues décoratives */}
       <div
         aria-hidden="true"
         className="absolute -top-20 -left-20 w-80 h-80 rounded-full pointer-events-none"
-        style={{ background: "radial-gradient(circle, rgba(56,189,248,.13) 0%, transparent 70%)" }}
+        style={{ background: "radial-gradient(circle, rgba(255,255,255,.08) 0%, transparent 70%)" }}
       />
       <div
         aria-hidden="true"
         className="absolute -bottom-24 -right-24 w-96 h-96 rounded-full pointer-events-none"
-        style={{ background: "radial-gradient(circle, rgba(3,105,161,.10) 0%, transparent 70%)" }}
+        style={{ background: "radial-gradient(circle, rgba(255,255,255,.06) 0%, transparent 70%)" }}
       />
 
       <div className="relative max-w-5xl mx-auto px-4 sm:px-6">
         <FadeIn>
           <div className="flex items-center justify-center gap-3 mb-3">
-            <span className="w-8 h-0.5 bg-cta rounded-full" aria-hidden="true" />
-            <p className="text-xs font-bold text-cta uppercase tracking-widest">Indemnités permanentes</p>
-            <span className="w-8 h-0.5 bg-cta rounded-full" aria-hidden="true" />
+            <span className="w-8 h-0.5 bg-accent rounded-full" aria-hidden="true" />
+            <p className="text-xs font-bold text-accent uppercase tracking-widest">Indemnités permanentes</p>
+            <span className="w-8 h-0.5 bg-accent rounded-full" aria-hidden="true" />
           </div>
           <h2 className="text-2xl sm:text-3xl font-bold leading-tight text-center mb-4">
-            <span className="text-primary">Une intégration progressive</span>
+            <span className="text-white">Une intégration progressive</span>
             <br />
-            <span className="text-cta">dans le revenu imposable.</span>
+            <span className="text-accent">dans le revenu imposable.</span>
           </h2>
-          <p className="text-secondary leading-relaxed max-w-2xl mx-auto text-center mb-12">
+          <p className="text-white/80 leading-relaxed max-w-2xl mx-auto text-center mb-12">
             {INDEMNITES_PERMANENTES.description}
           </p>
         </FadeIn>
@@ -640,7 +640,7 @@ function IndemnitesSection() {
 
             {/* Flèche mobile */}
             <div className="flex lg:hidden justify-center -my-2">
-              <span className="w-10 h-10 rounded-full bg-cta shadow-lg shadow-cta/30 flex items-center justify-center rotate-90">
+              <span className="w-10 h-10 rounded-full bg-cta border-2 border-white shadow-lg shadow-primary/20 flex items-center justify-center rotate-90">
                 <ArrowRight size={18} className="text-white" aria-hidden="true" />
               </span>
             </div>
@@ -673,7 +673,7 @@ function IndemnitesSection() {
 
             {/* Flèche desktop, centrée entre les deux cartes */}
             <div
-              className="hidden lg:flex absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-cta shadow-lg shadow-cta/30 items-center justify-center z-10"
+              className="hidden lg:flex absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-cta border-2 border-white shadow-lg shadow-primary/20 items-center justify-center z-10"
               aria-hidden="true"
             >
               <ArrowRight size={18} className="text-white" />
