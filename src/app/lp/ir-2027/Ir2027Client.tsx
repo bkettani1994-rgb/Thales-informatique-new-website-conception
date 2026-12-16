@@ -166,14 +166,14 @@ function DisclaimerBar() {
   if (dismissed) return null;
 
   return (
-    <div className="flex justify-center px-3 sm:px-4 pt-3">
-      <div className="w-fit max-w-[88vw] sm:max-w-sm lg:max-w-3xl flex items-center gap-2 lg:gap-3 rounded-full bg-cta pl-2 pr-2.5 py-1.5 lg:py-2">
+    <div className="bg-cta">
+      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 py-2 lg:py-2.5 pr-9 sm:pr-10 flex items-center justify-center gap-2 lg:gap-3">
         <span className="shrink-0 w-6 h-6 lg:w-7 lg:h-7 rounded-full bg-white/15 flex items-center justify-center">
           <Megaphone size={13} className="text-accent lg:hidden" aria-hidden="true" />
           <Megaphone size={14} className="hidden lg:block text-accent" aria-hidden="true" />
         </span>
 
-        <p className="text-[11px] sm:text-xs lg:text-sm text-white leading-snug lg:whitespace-nowrap min-w-0">
+        <p className="text-[11px] sm:text-xs lg:text-sm text-white leading-snug lg:whitespace-nowrap min-w-0 text-center">
           <span className="font-bold">
             <span className="hidden lg:inline">
               Loi de Finances 2027 n° {REFORM_STATUS.loiNumero} adoptée le {REFORM_STATUS.dateAdoption}
@@ -186,7 +186,7 @@ function DisclaimerBar() {
         <button
           onClick={() => setDismissed(true)}
           aria-label="Fermer le bandeau d'information"
-          className="shrink-0 w-5 h-5 flex items-center justify-center text-white/70 hover:text-white transition-colors cursor-pointer"
+          className="absolute right-3 sm:right-4 lg:right-6 shrink-0 w-5 h-5 flex items-center justify-center text-white/70 hover:text-white transition-colors cursor-pointer"
         >
           <X size={14} aria-hidden="true" />
         </button>
