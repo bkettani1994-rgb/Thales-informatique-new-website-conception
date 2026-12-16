@@ -26,6 +26,8 @@ import {
   Building2,
   Banknote,
   Megaphone,
+  Calendar,
+  BarChart3,
 } from "lucide-react";
 import {
   REFORM_STATUS,
@@ -584,54 +586,134 @@ function TimelineSection() {
 
 function IndemnitesSection() {
   return (
-    <section className="py-16 lg:py-20 bg-bg" id="indemnites">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6">
+    <section className="relative overflow-hidden py-16 lg:py-20 bg-bg" id="indemnites">
+      {/* Vagues décoratives */}
+      <div
+        aria-hidden="true"
+        className="absolute -top-20 -left-20 w-80 h-80 rounded-full pointer-events-none"
+        style={{ background: "radial-gradient(circle, rgba(56,189,248,.13) 0%, transparent 70%)" }}
+      />
+      <div
+        aria-hidden="true"
+        className="absolute -bottom-24 -right-24 w-96 h-96 rounded-full pointer-events-none"
+        style={{ background: "radial-gradient(circle, rgba(3,105,161,.10) 0%, transparent 70%)" }}
+      />
+
+      <div className="relative max-w-5xl mx-auto px-4 sm:px-6">
         <FadeIn>
-          <div className="flex items-center justify-center gap-2 mb-3">
+          <div className="flex items-center justify-center gap-3 mb-3">
             <span className="w-8 h-0.5 bg-cta rounded-full" aria-hidden="true" />
             <p className="text-xs font-bold text-cta uppercase tracking-widest">Indemnités permanentes</p>
+            <span className="w-8 h-0.5 bg-cta rounded-full" aria-hidden="true" />
           </div>
-          <h2 className="text-2xl sm:text-3xl font-bold text-primary text-center mb-4">
-            Une intégration progressive dans le revenu imposable.
+          <h2 className="text-2xl sm:text-3xl font-bold leading-tight text-center mb-4">
+            <span className="text-primary">Une intégration progressive</span>
+            <br />
+            <span className="text-cta">dans le revenu imposable.</span>
           </h2>
-          <p className="text-secondary max-w-2xl mx-auto text-center mb-10">
+          <p className="text-secondary leading-relaxed max-w-2xl mx-auto text-center mb-12">
             {INDEMNITES_PERMANENTES.description}
           </p>
         </FadeIn>
 
         <FadeIn delay={0.1}>
-          <div className="grid sm:grid-cols-2 gap-5 mb-8">
-            <div className="bg-white rounded-2xl border border-slate-200 p-6">
-              <p className="text-xs font-bold text-secondary uppercase tracking-widest mb-3">Avant</p>
-              <p className="text-sm text-primary leading-relaxed">
-                Les indemnités permanentes bénéficient généralement d&apos;un traitement distinct du salaire de base
-                dans le calcul du revenu imposable.
-              </p>
+          <div className="relative grid gap-4 lg:grid-cols-2 lg:gap-0 mb-10">
+            <div className="relative overflow-hidden bg-white rounded-2xl shadow-lg shadow-slate-200/70 p-6 sm:p-7 lg:mr-5">
+              <div
+                aria-hidden="true"
+                className="absolute -bottom-7 -right-7 w-28 h-28 rounded-full pointer-events-none"
+                style={{ background: "radial-gradient(circle, rgba(56,189,248,.14) 0%, transparent 70%)" }}
+              />
+              <div className="relative flex items-start gap-4">
+                <span className="shrink-0 w-12 h-12 rounded-2xl bg-accent/10 flex items-center justify-center">
+                  <Banknote size={22} className="text-cta" aria-hidden="true" />
+                </span>
+                <div>
+                  <h3 className="font-bold text-primary text-base sm:text-lg mb-2">Aujourd&apos;hui</h3>
+                  <p className="text-sm text-secondary leading-relaxed">
+                    Les indemnités permanentes bénéficient généralement d&apos;un traitement distinct du salaire de
+                    base dans le calcul du revenu imposable.
+                  </p>
+                </div>
+              </div>
             </div>
-            <div className="bg-cta/5 rounded-2xl border-2 border-cta p-6">
-              <p className="text-xs font-bold text-cta uppercase tracking-widest mb-3">Après</p>
-              <p className="text-sm text-primary leading-relaxed">
-                Elles seront traitées comme des compléments de salaire imposables, avec une intégration progressive
-                jusqu&apos;à une application pleine en {INDEMNITES_PERMANENTES.anneeApplicationPleine}.
-              </p>
+
+            {/* Flèche mobile */}
+            <div className="flex lg:hidden justify-center -my-2">
+              <span className="w-10 h-10 rounded-full bg-cta shadow-lg shadow-cta/30 flex items-center justify-center rotate-90">
+                <ArrowRight size={18} className="text-white" aria-hidden="true" />
+              </span>
+            </div>
+
+            <div className="relative overflow-hidden bg-gradient-to-br from-white to-accent/10 border border-accent/30 rounded-2xl shadow-lg shadow-cta/10 p-6 sm:p-7 lg:ml-5">
+              <div
+                aria-hidden="true"
+                className="absolute -bottom-7 -right-7 w-28 h-28 rounded-full pointer-events-none"
+                style={{ background: "radial-gradient(circle, rgba(3,105,161,.14) 0%, transparent 70%)" }}
+              />
+              <div className="relative flex items-start gap-4">
+                <span className="shrink-0 w-12 h-12 rounded-2xl bg-cta/10 flex items-center justify-center">
+                  <BarChart3 size={22} className="text-cta" aria-hidden="true" />
+                </span>
+                <div>
+                  <h3 className="font-bold text-primary text-base sm:text-lg mb-2">
+                    Demain <span className="text-cta">(jusqu&apos;en {INDEMNITES_PERMANENTES.anneeApplicationPleine})</span>
+                  </h3>
+                  <p className="text-sm text-secondary leading-relaxed">
+                    Elles seront traitées comme des compléments de salaire imposables, avec une intégration
+                    progressive jusqu&apos;à une{" "}
+                    <span className="bg-accent/20 text-primary font-semibold px-1.5 py-0.5 rounded">
+                      application pleine en {INDEMNITES_PERMANENTES.anneeApplicationPleine}
+                    </span>
+                    .
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Flèche desktop, centrée entre les deux cartes */}
+            <div
+              className="hidden lg:flex absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-cta shadow-lg shadow-cta/30 items-center justify-center z-10"
+              aria-hidden="true"
+            >
+              <ArrowRight size={18} className="text-white" />
             </div>
           </div>
         </FadeIn>
 
         <FadeIn delay={0.15}>
-          <div className="flex items-center gap-4 bg-white rounded-2xl border border-slate-200 px-6 py-5">
-            <div className="flex-1 relative h-1.5 bg-slate-200 rounded-full overflow-hidden">
+          <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6 bg-white rounded-2xl shadow-lg shadow-slate-200/70 px-6 py-5">
+            <div className="flex items-center gap-2.5 shrink-0">
+              <span className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center">
+                <Calendar size={18} className="text-cta" aria-hidden="true" />
+              </span>
+              <span className="text-sm font-bold text-primary whitespace-nowrap">Période d&apos;intégration</span>
+            </div>
+
+            <div className="relative h-2 w-full sm:flex-1 rounded-full bg-slate-200">
               <motion.div
                 initial={{ width: 0 }}
                 whileInView={{ width: "100%" }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 1, ease: "easeOut" }}
-                className="absolute inset-y-0 left-0 bg-gradient-to-r from-accent to-cta rounded-full"
+                className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-accent to-cta"
+              />
+              <motion.span
+                initial={{ left: "0%" }}
+                whileInView={{ left: "100%" }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 1, ease: "easeOut" }}
+                style={{ transform: "translate(-50%, -50%)" }}
+                className="absolute top-1/2 w-4 h-4 rounded-full bg-cta border-2 border-white shadow-md"
+                aria-hidden="true"
               />
             </div>
-            <span className="text-xs font-bold text-secondary whitespace-nowrap">
-              2027 → {INDEMNITES_PERMANENTES.anneeApplicationPleine} : application pleine
-            </span>
+
+            <span className="hidden sm:block w-px h-10 bg-slate-200 shrink-0" aria-hidden="true" />
+            <p className="text-xs sm:text-sm text-center sm:text-left shrink-0 whitespace-nowrap">
+              <span className="font-bold text-primary">2027 – {INDEMNITES_PERMANENTES.anneeApplicationPleine} : </span>
+              <span className="font-bold text-cta">application pleine</span>
+            </p>
           </div>
         </FadeIn>
       </div>
