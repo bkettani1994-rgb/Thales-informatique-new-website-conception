@@ -7,7 +7,6 @@ import { motion, AnimatePresence, useInView, useReducedMotion } from "framer-mot
 import {
   ArrowRight,
   ChevronDown,
-  Info,
   X,
   Loader2,
   Percent,
@@ -167,21 +166,39 @@ function DisclaimerBar() {
   if (dismissed) return null;
 
   return (
-    <div className="relative bg-signal/10 border-b border-signal/25 text-[#9A3412]">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 pr-10 sm:pr-12 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[11px] sm:text-xs text-center leading-snug">
-        <Info size={14} className="shrink-0" aria-hidden="true" />
-        <span>
-          <strong>Loi de Finances 2027 n° {REFORM_STATUS.loiNumero}</strong> adoptée le {REFORM_STATUS.dateAdoption},{" "}
-          {REFORM_STATUS.statut}. Les chiffres de cette page sont provisoires et susceptibles d&apos;évoluer.
-        </span>
+    <div className="px-3 sm:px-4 pt-3">
+      <div className="relative max-w-6xl mx-auto overflow-hidden rounded-2xl bg-gradient-to-r from-accent/10 via-white to-accent/5 border border-accent/20 shadow-sm">
+        {/* Accent décoratif */}
+        <div
+          aria-hidden="true"
+          className="absolute top-0 left-0 w-16 h-16 bg-accent/15"
+          style={{ clipPath: "polygon(0 0, 100% 0, 0 100%)" }}
+        />
+
+        <div className="relative flex items-center gap-3 sm:gap-4 px-4 sm:px-5 py-3 sm:py-3.5 pr-10">
+          <span className="shrink-0 w-9 h-9 rounded-xl bg-accent/15 flex items-center justify-center">
+            <Megaphone size={17} className="text-cta" aria-hidden="true" />
+          </span>
+
+          <div className="flex flex-col sm:flex-row sm:items-center gap-x-3 gap-y-0.5 min-w-0">
+            <p className="text-sm font-bold text-primary leading-snug">
+              Loi de Finances 2027 n° {REFORM_STATUS.loiNumero} adoptée le {REFORM_STATUS.dateAdoption}
+            </p>
+            <span className="hidden sm:block w-px h-5 bg-slate-300 shrink-0" aria-hidden="true" />
+            <p className="text-xs sm:text-sm text-secondary leading-snug">
+              En attente de publication au Bulletin officiel. Les chiffres présentés sont provisoires.
+            </p>
+          </div>
+        </div>
+
+        <button
+          onClick={() => setDismissed(true)}
+          aria-label="Fermer le bandeau d'information"
+          className="absolute right-2.5 sm:right-3 top-1/2 -translate-y-1/2 w-7 h-7 flex items-center justify-center text-slate-400 hover:text-primary transition-colors cursor-pointer"
+        >
+          <X size={16} aria-hidden="true" />
+        </button>
       </div>
-      <button
-        onClick={() => setDismissed(true)}
-        aria-label="Fermer le bandeau d'information"
-        className="absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 w-7 h-7 flex items-center justify-center text-[#9A3412]/70 hover:text-[#9A3412] transition-colors cursor-pointer"
-      >
-        <X size={14} aria-hidden="true" />
-      </button>
     </div>
   );
 }
