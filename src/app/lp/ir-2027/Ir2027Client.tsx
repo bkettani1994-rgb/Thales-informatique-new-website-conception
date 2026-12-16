@@ -166,38 +166,29 @@ function DisclaimerBar() {
   if (dismissed) return null;
 
   return (
-    <div className="px-3 sm:px-4 pt-3">
-      <div className="relative max-w-3xl mx-auto overflow-hidden rounded-2xl bg-accent/10">
-        {/* Accent décoratif */}
-        <div
-          aria-hidden="true"
-          className="absolute top-0 left-0 w-16 h-16 bg-accent/15"
-          style={{ clipPath: "polygon(0 0, 100% 0, 0 100%)" }}
-        />
+    <div className="flex justify-center px-3 sm:px-4 pt-3">
+      <div className="w-fit max-w-[88vw] sm:max-w-sm lg:max-w-3xl flex items-center gap-2 lg:gap-3 rounded-full bg-accent/10 pl-2 pr-2.5 py-1.5 lg:py-2">
+        <span className="shrink-0 w-6 h-6 lg:w-7 lg:h-7 rounded-full bg-accent/20 flex items-center justify-center">
+          <Megaphone size={13} className="text-cta lg:hidden" aria-hidden="true" />
+          <Megaphone size={14} className="hidden lg:block text-cta" aria-hidden="true" />
+        </span>
 
-        <div className="relative flex items-center gap-2.5 lg:gap-4 px-3 sm:px-5 py-2.5 lg:py-3.5 pr-9">
-          <span className="shrink-0 w-7 h-7 lg:w-9 lg:h-9 rounded-lg lg:rounded-xl bg-accent/15 flex items-center justify-center">
-            <Megaphone size={15} className="text-cta lg:hidden" aria-hidden="true" />
-            <Megaphone size={17} className="hidden lg:block text-cta" aria-hidden="true" />
-          </span>
-
-          <p className="text-[11px] sm:text-xs lg:text-sm text-primary leading-snug lg:whitespace-nowrap min-w-0">
-            <span className="font-bold">
-              <span className="hidden lg:inline">
-                Loi de Finances 2027 n° {REFORM_STATUS.loiNumero} adoptée le {REFORM_STATUS.dateAdoption}
-              </span>
-              <span className="lg:hidden">Loi de Finances 2027 n° {REFORM_STATUS.loiNumero} adoptée le 7 déc. 2026</span>
+        <p className="text-[11px] sm:text-xs lg:text-sm text-primary leading-snug lg:whitespace-nowrap min-w-0">
+          <span className="font-bold">
+            <span className="hidden lg:inline">
+              Loi de Finances 2027 n° {REFORM_STATUS.loiNumero} adoptée le {REFORM_STATUS.dateAdoption}
             </span>
-            <span className="text-secondary"> — en attente du BO, chiffres provisoires.</span>
-          </p>
-        </div>
+            <span className="lg:hidden">Loi de Finances 2027 n° {REFORM_STATUS.loiNumero} adoptée le 7 déc. 2026</span>
+          </span>
+          <span className="text-secondary"> — en attente du BO, chiffres provisoires.</span>
+        </p>
 
         <button
           onClick={() => setDismissed(true)}
           aria-label="Fermer le bandeau d'information"
-          className="absolute right-2.5 sm:right-3 top-1/2 -translate-y-1/2 w-7 h-7 flex items-center justify-center text-slate-400 hover:text-primary transition-colors cursor-pointer"
+          className="shrink-0 w-5 h-5 flex items-center justify-center text-slate-400 hover:text-primary transition-colors cursor-pointer"
         >
-          <X size={16} aria-hidden="true" />
+          <X size={14} aria-hidden="true" />
         </button>
       </div>
     </div>
