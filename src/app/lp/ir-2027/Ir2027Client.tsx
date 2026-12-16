@@ -10,6 +10,7 @@ import {
   X,
   Loader2,
   Percent,
+  TrendingDown,
   Scale,
   Calculator,
   FileText,
@@ -464,45 +465,69 @@ function TimelineSection() {
   const active = TAUX_MARGINAL_TIMELINE[selected];
 
   return (
-    <section className="py-16 lg:py-20 bg-white" id="trajectoire">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+    <section className="relative overflow-hidden py-16 lg:py-20 bg-white" id="trajectoire">
+      {/* Vagues décoratives */}
+      <div
+        aria-hidden="true"
+        className="absolute -top-20 -right-20 w-72 h-72 rounded-full pointer-events-none"
+        style={{ background: "radial-gradient(circle, rgba(56,189,248,.14) 0%, transparent 70%)" }}
+      />
+      <div
+        aria-hidden="true"
+        className="absolute -bottom-24 -left-24 w-96 h-96 rounded-full pointer-events-none"
+        style={{ background: "radial-gradient(circle, rgba(3,105,161,.10) 0%, transparent 70%)" }}
+      />
+
+      <div className="relative max-w-4xl mx-auto px-4 sm:px-6 text-center">
         <FadeIn>
-          <div className="flex items-center justify-center gap-2 mb-3">
-            <span className="w-8 h-0.5 bg-cta rounded-full" aria-hidden="true" />
-            <p className="text-xs font-bold text-cta uppercase tracking-widest">Évolution du taux marginal</p>
+          <div className="flex items-center justify-center gap-3 mb-3">
+            <span className="w-8 h-0.5 bg-accent rounded-full" aria-hidden="true" />
+            <p className="text-xs font-bold text-accent uppercase tracking-widest">Évolution du taux marginal</p>
+            <span className="w-8 h-0.5 bg-accent rounded-full" aria-hidden="true" />
           </div>
-          <h2 className="text-2xl sm:text-3xl font-bold text-primary mb-4">
-            Une baisse progressive, de 2027 à 2031.
+          <h2 className="text-2xl sm:text-3xl font-bold mb-4">
+            <span className="text-primary">Une baisse progressive, </span>
+            <span className="text-cta">de 2027 à 2031.</span>
           </h2>
-          <p className="text-secondary max-w-2xl mx-auto mb-10">
+          <p className="text-secondary max-w-2xl mx-auto mb-12">
             Cliquez sur une année pour voir le taux marginal (tranche la plus élevée) communiqué à ce jour.
           </p>
         </FadeIn>
 
         <FadeIn delay={0.1}>
           <div className="relative mb-10">
-            <div className="absolute top-5 left-0 right-0 h-0.5 bg-slate-200" aria-hidden="true" />
+            <div className="absolute top-6 sm:top-7 left-0 right-0 h-0.5 bg-accent/25" aria-hidden="true" />
             <div className="relative grid grid-cols-5">
               {TAUX_MARGINAL_TIMELINE.map((t, i) => (
                 <button
                   key={t.annee}
                   onClick={() => setSelected(i)}
-                  className="flex flex-col items-center gap-3 cursor-pointer group"
+                  className="flex flex-col items-center cursor-pointer group"
                   aria-pressed={selected === i}
                 >
                   <span
-                    className={`relative z-10 w-10 h-10 rounded-full flex items-center justify-center text-xs font-bold border-2 transition-colors duration-200 ${
+                    className={`relative z-10 w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center text-xs sm:text-sm font-bold border-2 transition-all duration-200 ${
                       selected === i
-                        ? "bg-cta border-cta text-white"
+                        ? "bg-gradient-to-br from-cta to-cta-hover border-cta text-white shadow-lg shadow-cta/30 scale-110"
                         : t.confirme
-                        ? "bg-white border-cta/40 text-cta group-hover:border-cta"
+                        ? "bg-white border-accent/40 text-primary group-hover:border-cta"
                         : "bg-white border-dashed border-slate-300 text-slate-400 group-hover:border-slate-400"
                     }`}
                   >
                     {t.annee}
                   </span>
-                  <span className={`text-xs font-semibold ${selected === i ? "text-cta" : "text-secondary"}`}>
-                    {t.tauxPct !== null ? `${t.tauxPct} %` : "?"}
+                  <svg
+                    width="10" height="6" viewBox="0 0 10 6" fill="currentColor" aria-hidden="true"
+                    className={`mt-1 transition-colors duration-200 ${selected === i ? "text-cta" : "text-accent/40"}`}
+                  >
+                    <path d="M5 6L0 0h10z" />
+                  </svg>
+                  <span
+                    className={`mt-1 inline-flex items-center justify-center px-2.5 sm:px-3 py-1 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-colors duration-200 ${
+                      selected === i ? "bg-cta text-white" : "bg-accent/10 text-primary"
+                    }`}
+                  >
+                    {t.tauxPct !== null ? `${t.tauxPct} %` : "—"}
                   </span>
                 </button>
               ))}
@@ -511,28 +536,41 @@ function TimelineSection() {
         </FadeIn>
 
         <FadeIn delay={0.15}>
-          <div className="bg-bg rounded-2xl border border-slate-200 p-8 min-h-[140px] flex items-center justify-center">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={active.annee}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.25 }}
-              >
-                {active.tauxPct !== null ? (
-                  <>
-                    <p className="text-sm text-secondary mb-1">Taux marginal en {active.annee}</p>
-                    <p className="text-5xl font-black text-cta">{active.tauxPct} %</p>
-                  </>
-                ) : (
-                  <>
-                    <p className="text-sm text-secondary mb-1">Taux marginal en {active.annee}</p>
-                    <p className="text-lg font-semibold text-secondary">Valeur non communiquée à ce jour</p>
-                  </>
-                )}
-              </motion.div>
-            </AnimatePresence>
+          <div className="relative overflow-hidden bg-bg rounded-2xl p-6 sm:p-8 min-h-[140px] flex items-center justify-center">
+            <div
+              aria-hidden="true"
+              className="absolute -bottom-10 -right-10 w-40 h-40 rounded-full pointer-events-none"
+              style={{ background: "radial-gradient(circle, rgba(3,105,161,.10) 0%, transparent 70%)" }}
+            />
+            <div className="relative flex items-center gap-4 sm:gap-5">
+              <span className="shrink-0 w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-accent/10 flex items-center justify-center">
+                <TrendingDown size={24} className="text-cta sm:hidden" aria-hidden="true" />
+                <TrendingDown size={26} className="hidden sm:block text-cta" aria-hidden="true" />
+              </span>
+              <span className="hidden sm:block w-px h-12 bg-slate-200 shrink-0" aria-hidden="true" />
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={active.annee}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.25 }}
+                  className="text-left"
+                >
+                  {active.tauxPct !== null ? (
+                    <>
+                      <p className="text-sm text-secondary mb-1">Taux marginal en {active.annee}</p>
+                      <p className="text-4xl sm:text-5xl font-black text-cta">{active.tauxPct} %</p>
+                    </>
+                  ) : (
+                    <>
+                      <p className="text-sm text-secondary mb-1">Taux marginal en {active.annee}</p>
+                      <p className="text-lg font-semibold text-secondary">Valeur non communiquée à ce jour</p>
+                    </>
+                  )}
+                </motion.div>
+              </AnimatePresence>
+            </div>
           </div>
         </FadeIn>
       </div>
