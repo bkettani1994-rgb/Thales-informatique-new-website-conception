@@ -618,7 +618,7 @@ function IndemnitesSection() {
 
         <FadeIn delay={0.1}>
           <div className="relative grid gap-4 lg:grid-cols-2 lg:gap-0 mb-10">
-            <div className="relative overflow-hidden bg-white rounded-2xl shadow-lg shadow-slate-200/70 p-6 sm:p-7 lg:mr-5">
+            <div className="relative overflow-hidden bg-white rounded-2xl shadow-lg shadow-black/20 p-6 sm:p-7 lg:mr-5">
               <div
                 aria-hidden="true"
                 className="absolute -bottom-7 -right-7 w-28 h-28 rounded-full pointer-events-none"
@@ -645,7 +645,7 @@ function IndemnitesSection() {
               </span>
             </div>
 
-            <div className="relative overflow-hidden bg-gradient-to-br from-white to-accent/10 border border-accent/30 rounded-2xl shadow-lg shadow-cta/10 p-6 sm:p-7 lg:ml-5">
+            <div className="relative overflow-hidden bg-gradient-to-br from-white to-accent/10 border border-accent/30 rounded-2xl shadow-lg shadow-black/20 p-6 sm:p-7 lg:ml-5">
               <div
                 aria-hidden="true"
                 className="absolute -bottom-7 -right-7 w-28 h-28 rounded-full pointer-events-none"
@@ -682,7 +682,7 @@ function IndemnitesSection() {
         </FadeIn>
 
         <FadeIn delay={0.15}>
-          <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6 bg-white rounded-2xl shadow-lg shadow-slate-200/70 px-6 py-5">
+          <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6 bg-white rounded-2xl shadow-lg shadow-black/20 px-6 py-5">
             <div className="flex items-center gap-2.5 shrink-0">
               <span className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center">
                 <Calendar size={18} className="text-cta" aria-hidden="true" />
