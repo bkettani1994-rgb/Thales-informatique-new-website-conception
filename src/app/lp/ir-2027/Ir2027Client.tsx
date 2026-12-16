@@ -167,26 +167,26 @@ function DisclaimerBar() {
 
   return (
     <div className="flex justify-center px-3 sm:px-4 pt-3">
-      <div className="w-fit max-w-[88vw] sm:max-w-sm lg:max-w-3xl flex items-center gap-2 lg:gap-3 rounded-full bg-accent/10 pl-2 pr-2.5 py-1.5 lg:py-2">
-        <span className="shrink-0 w-6 h-6 lg:w-7 lg:h-7 rounded-full bg-accent/20 flex items-center justify-center">
-          <Megaphone size={13} className="text-cta lg:hidden" aria-hidden="true" />
-          <Megaphone size={14} className="hidden lg:block text-cta" aria-hidden="true" />
+      <div className="w-fit max-w-[88vw] sm:max-w-sm lg:max-w-3xl flex items-center gap-2 lg:gap-3 rounded-full bg-cta pl-2 pr-2.5 py-1.5 lg:py-2">
+        <span className="shrink-0 w-6 h-6 lg:w-7 lg:h-7 rounded-full bg-white/15 flex items-center justify-center">
+          <Megaphone size={13} className="text-accent lg:hidden" aria-hidden="true" />
+          <Megaphone size={14} className="hidden lg:block text-accent" aria-hidden="true" />
         </span>
 
-        <p className="text-[11px] sm:text-xs lg:text-sm text-primary leading-snug lg:whitespace-nowrap min-w-0">
+        <p className="text-[11px] sm:text-xs lg:text-sm text-white leading-snug lg:whitespace-nowrap min-w-0">
           <span className="font-bold">
             <span className="hidden lg:inline">
               Loi de Finances 2027 n° {REFORM_STATUS.loiNumero} adoptée le {REFORM_STATUS.dateAdoption}
             </span>
             <span className="lg:hidden">Loi de Finances 2027 n° {REFORM_STATUS.loiNumero} adoptée le 7 déc. 2026</span>
           </span>
-          <span className="text-secondary"> — en attente du BO, chiffres provisoires.</span>
+          <span className="text-white/90"> — en attente du BO, chiffres provisoires.</span>
         </p>
 
         <button
           onClick={() => setDismissed(true)}
           aria-label="Fermer le bandeau d'information"
-          className="shrink-0 w-5 h-5 flex items-center justify-center text-slate-400 hover:text-primary transition-colors cursor-pointer"
+          className="shrink-0 w-5 h-5 flex items-center justify-center text-white/70 hover:text-white transition-colors cursor-pointer"
         >
           <X size={14} aria-hidden="true" />
         </button>
