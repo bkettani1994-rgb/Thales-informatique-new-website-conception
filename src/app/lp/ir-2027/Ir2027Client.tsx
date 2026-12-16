@@ -477,6 +477,11 @@ function TimelineSection() {
         className="absolute -bottom-24 -left-24 w-96 h-96 rounded-full pointer-events-none"
         style={{ background: "radial-gradient(circle, rgba(3,105,161,.10) 0%, transparent 70%)" }}
       />
+      <div
+        aria-hidden="true"
+        className="absolute -bottom-20 -right-20 w-80 h-80 rounded-full pointer-events-none"
+        style={{ background: "radial-gradient(circle, rgba(56,189,248,.18) 0%, transparent 70%)" }}
+      />
 
       <div className="relative max-w-4xl mx-auto px-4 sm:px-6 text-center">
         <FadeIn>
@@ -537,11 +542,6 @@ function TimelineSection() {
 
         <FadeIn delay={0.15}>
           <div className="relative overflow-hidden bg-bg rounded-2xl p-6 sm:p-8 min-h-[140px] flex items-center justify-center">
-            <div
-              aria-hidden="true"
-              className="absolute -bottom-10 -right-10 w-40 h-40 rounded-full pointer-events-none"
-              style={{ background: "radial-gradient(circle, rgba(3,105,161,.10) 0%, transparent 70%)" }}
-            />
             <div className="relative flex items-center gap-4 sm:gap-5">
               <span className="shrink-0 w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-accent/10 flex items-center justify-center">
                 <TrendingDown size={24} className="text-cta sm:hidden" aria-hidden="true" />
