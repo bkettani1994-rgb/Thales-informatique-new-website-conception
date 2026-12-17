@@ -346,7 +346,9 @@ function ChiffresClesSection() {
               <p className="relative inline-flex items-center justify-center px-6 py-2.5 rounded-xl bg-accent/10 text-3xl sm:text-4xl font-black text-primary mb-3">
                 <CountUp target={FRAIS_PROFESSIONNELS.plafondAnnuel} suffix=" DH" />
               </p>
-              <p className="relative text-xs text-secondary leading-relaxed">nouveau plafond de déduction des frais professionnels</p>
+              <p className="relative text-xs text-secondary leading-relaxed">
+                plafond inchangé, applicable au nouveau taux de {FRAIS_PROFESSIONNELS.apresTauxPct} %
+              </p>
             </div>
           </FadeIn>
         </div>
@@ -366,6 +368,10 @@ function BaremeBarVisual() {
   // Largeurs proportionnelles illustratives (la dernière tranche est ouverte, largeur forfaitaire)
   const widths = [22, 12, 10, 18, 38];
   const colors = ["bg-slate-200", "bg-accent/50", "bg-accent/80", "bg-cta", "bg-cta-hover"];
+  // Graduations alignées sur les mêmes bornes cumulées que les blocs colorés ci-dessus
+  // (et non réparties uniformément), pour éviter tout décalage visuel avec le tableau des tranches.
+  const axisLabels = ["0", "60k", "80k", "100k", "180k DH", "+"];
+  const boundaries = widths.reduce<number[]>((acc, w) => [...acc, (acc[acc.length - 1] ?? 0) + w], [0]);
 
   return (
     <div ref={ref}>
@@ -385,13 +391,19 @@ function BaremeBarVisual() {
           </motion.div>
         ))}
       </div>
-      <div className="flex justify-between mt-2 text-[9px] sm:text-xs text-secondary">
-        <span>0</span>
-        <span>60k</span>
-        <span>80k</span>
-        <span>100k</span>
-        <span>180k DH</span>
-        <span>+</span>
+      <div className="relative mt-2 h-4 text-[9px] sm:text-xs text-secondary">
+        {axisLabels.map((label, i) => (
+          <span
+            key={label}
+            className="absolute whitespace-nowrap"
+            style={{
+              left: `${boundaries[i]}%`,
+              transform: i === 0 ? "translateX(0)" : i === axisLabels.length - 1 ? "translateX(-100%)" : "translateX(-50%)",
+            }}
+          >
+            {label}
+          </span>
+        ))}
       </div>
     </div>
   );
@@ -470,7 +482,9 @@ function BaremeSection() {
                 </li>
                 <li className="flex items-center justify-between gap-3">
                   <span className="text-white/70">Frais professionnels</span>
-                  <span className="font-bold">{FRAIS_PROFESSIONNELS.avantLabel}</span>
+                  <span className="font-bold">
+                    {FRAIS_PROFESSIONNELS.avantLabel} (plafond {formatNumber(FRAIS_PROFESSIONNELS.plafondAnnuel)} DH)
+                  </span>
                 </li>
               </ul>
             </div>
@@ -860,7 +874,7 @@ const impacts = [
   {
     icon: Percent,
     title: "Ajuster les frais professionnels",
-    desc: "Appliquer le nouveau taux de déduction et son plafond annuel.",
+    desc: "Appliquer le nouveau taux de déduction de 45 % (le plafond annuel de 35 000 DH reste inchangé).",
   },
   {
     icon: FileText,

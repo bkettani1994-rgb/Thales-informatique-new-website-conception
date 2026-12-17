@@ -108,7 +108,7 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "Qu'est-ce qui change pour les frais professionnels ?",
-    a: "La déduction forfaitaire pour frais professionnels passe à 45 %, avec un plafond annuel de 35 000 DH pour le régime général, contre 35 % ou 25 % selon les cas auparavant.",
+    a: "Le taux de déduction forfaitaire pour frais professionnels (régime général) passe à 45 %, contre 35 % ou 25 % selon les cas auparavant. Le plafond annuel de 35 000 DH, déjà en vigueur avant la réforme, reste inchangé.",
   },
   {
     q: "Qu'est-ce qui change pour les frais professionnels remboursés aux salariés ?",
