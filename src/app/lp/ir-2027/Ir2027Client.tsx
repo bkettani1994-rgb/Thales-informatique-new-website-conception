@@ -667,10 +667,10 @@ function IndemnitesSection() {
 
             {/* Flèche desktop, centrée entre les deux cartes */}
             <div
-              className="hidden lg:flex absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-cta border-2 border-white shadow-lg shadow-primary/20 items-center justify-center z-10"
+              className="hidden lg:flex absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-cta border-2 border-white shadow-lg shadow-primary/20 items-center justify-center z-10"
               aria-hidden="true"
             >
-              <ArrowRight size={18} className="text-white" />
+              <ArrowRight size={14} className="text-white" />
             </div>
           </div>
         </FadeIn>
