@@ -37,12 +37,15 @@ export const FRAIS_PROFESSIONNELS = {
 };
 
 // Barème applicable en 2027, tel que publié (cinq tranches).
+// sommeADeduire : montant à soustraire du produit (revenu net imposable × tauxPct)
+// pour obtenir directement l'IR dû sur la tranche — permet une vérification rapide
+// et évite tout décalage entre le taux affiché et le montant correspondant.
 export const BAREME_2027 = [
-  { min: 0, max: 60_000, tauxPct: 0, label: "Exonéré" },
-  { min: 60_001, max: 80_000, tauxPct: 10, label: "10 %" },
-  { min: 80_001, max: 100_000, tauxPct: 20, label: "20 %" },
-  { min: 100_001, max: 180_000, tauxPct: 34, label: "34 %" },
-  { min: 180_001, max: null, tauxPct: 37, label: "37 %" },
+  { min: 0, max: 60_000, tauxPct: 0, label: "Exonéré", sommeADeduire: 0 },
+  { min: 60_001, max: 80_000, tauxPct: 10, label: "10 %", sommeADeduire: 6_000 },
+  { min: 80_001, max: 100_000, tauxPct: 20, label: "20 %", sommeADeduire: 14_000 },
+  { min: 100_001, max: 180_000, tauxPct: 34, label: "34 %", sommeADeduire: 28_000 },
+  { min: 180_001, max: null, tauxPct: 37, label: "37 %", sommeADeduire: 33_400 },
 ] as const;
 
 // Barème définitif à trois tranches imposables, applicable à partir de 2031.

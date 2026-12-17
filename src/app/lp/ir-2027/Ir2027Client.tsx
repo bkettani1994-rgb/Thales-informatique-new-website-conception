@@ -419,6 +419,38 @@ function BaremeSection() {
           <div className="bg-white rounded-2xl shadow-lg p-6 sm:p-8 mb-10">
             <p className="text-xs font-bold text-secondary uppercase tracking-widest mb-4">Barème 2027 — tranches annuelles</p>
             <BaremeBarVisual />
+            <div className="mt-8 overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="border-b border-slate-200">
+                    <th scope="col" className="text-left font-bold text-primary py-3 pr-3">
+                      Tranche de revenu net imposable annuel (DH)
+                    </th>
+                    <th scope="col" className="text-right font-bold text-primary py-3 px-3">
+                      Taux marginal
+                    </th>
+                    <th scope="col" className="text-right font-bold text-primary py-3 pl-3">
+                      Somme à déduire (DH)
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {BAREME_2027.map((t) => (
+                    <tr key={t.label} className="border-b border-slate-100 last:border-0">
+                      <td className="py-3 pr-3 text-primary">
+                        {t.max === null
+                          ? `Au-delà de ${formatNumber(t.min - 1)}`
+                          : `${formatNumber(t.min)} à ${formatNumber(t.max)}`}
+                      </td>
+                      <td className="py-3 px-3 text-right font-bold text-cta">
+                        {t.tauxPct} % {t.tauxPct === 0 && <span className="font-normal text-secondary">(Exonéré)</span>}
+                      </td>
+                      <td className="py-3 pl-3 text-right text-primary">{formatNumber(t.sommeADeduire)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </FadeIn>
 
