@@ -238,7 +238,7 @@ const heroTrustItems = [
 ];
 
 const HERO_BG_DESKTOP =
-  "https://res.cloudinary.com/dmutnjgp8/image/upload/v1797354011/R%C3%A9forme_de_l_IR_2027___anticipez_sereinement_Thales_Informatique_jyieyv.webp";
+  "https://res.cloudinary.com/dmutnjgp8/image/upload/v1797509128/R%C3%A9forme_de_l_IR_2027_au_Maroc_qvabys.webp";
 const HERO_BG_MOBILE =
   "https://res.cloudinary.com/dmutnjgp8/image/upload/v1797354019/R%C3%A9forme_de_l_IR_2027___votre_paie_%C3%A9volue_Thales_Informatique_rdf2mc.webp";
 
@@ -257,7 +257,7 @@ function Hero() {
       />
       <img
         src={HERO_BG_DESKTOP}
-        alt="Réforme de l'IR 2027 : anticipez sereinement — Thalès Informatique"
+        alt="Réforme de l'IR 2027 au Maroc — Thalès Informatique"
         width={1920}
         height={773}
         className="hidden lg:block w-full h-auto"
