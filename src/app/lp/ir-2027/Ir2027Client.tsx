@@ -68,10 +68,11 @@ function track(eventName: string, params?: Record<string, unknown>) {
 
 type FormFields = {
   nom: string;
+  telephone: string;
+  email: string;
   fonction: string;
   entreprise: string;
-  email: string;
-  telephone: string;
+  nombreBasesDonnees: string;
   consentement: boolean;
   website: string; // honeypot
 };
@@ -975,21 +976,8 @@ function ContactForm({ id }: { id?: string }) {
 
         <div className="grid sm:grid-cols-2 gap-3">
           <input
-            type="text" placeholder="Nom et prénom *" required value={form.nom}
+            type="text" placeholder="Nom complet *" required value={form.nom}
             onChange={(e) => setField("nom", e.target.value)}
-            className={fieldClass}
-          />
-          <input
-            type="text" placeholder="Entreprise *" required value={form.entreprise}
-            onChange={(e) => setField("entreprise", e.target.value)}
-            className={fieldClass}
-          />
-        </div>
-
-        <div className="grid sm:grid-cols-2 gap-3">
-          <input
-            type="text" placeholder="Fonction *" required value={form.fonction}
-            onChange={(e) => setField("fonction", e.target.value)}
             className={fieldClass}
           />
           <input
@@ -1002,6 +990,25 @@ function ContactForm({ id }: { id?: string }) {
         <input
           type="email" placeholder="Email professionnel *" required value={form.email}
           onChange={(e) => setField("email", e.target.value)}
+          className={fieldClass}
+        />
+
+        <div className="grid sm:grid-cols-2 gap-3">
+          <input
+            type="text" placeholder="Fonction *" required value={form.fonction}
+            onChange={(e) => setField("fonction", e.target.value)}
+            className={fieldClass}
+          />
+          <input
+            type="text" placeholder="Entreprise *" required value={form.entreprise}
+            onChange={(e) => setField("entreprise", e.target.value)}
+            className={fieldClass}
+          />
+        </div>
+
+        <input
+          type="number" min="1" placeholder="Nombre de bases de données (optionnel)" value={form.nombreBasesDonnees}
+          onChange={(e) => setField("nombreBasesDonnees", e.target.value)}
           className={fieldClass}
         />
 
@@ -1052,8 +1059,8 @@ function FaqItem({ q, a, open, onToggle }: { q: string; a: string; open: boolean
 
 function FormSection() {
   return (
-    <section className="py-16 lg:py-20 bg-primary" id="formulaire-section">
-      <div className="max-w-md mx-auto px-4 sm:px-6">
+    <section className="py-16 lg:py-20 bg-cta" id="formulaire-section">
+      <div className="max-w-md lg:max-w-xl mx-auto px-4 sm:px-6">
         <FadeIn>
           <div className="flex items-center justify-center gap-2 mb-3">
             <span className="w-8 h-0.5 bg-accent rounded-full" aria-hidden="true" />
@@ -1278,7 +1285,7 @@ export default function Ir2027Client() {
   const router = useRouter();
 
   const [form, setForm] = useState<FormFields>({
-    nom: "", fonction: "", entreprise: "", email: "", telephone: "", consentement: false, website: "",
+    nom: "", telephone: "", email: "", fonction: "", entreprise: "", nombreBasesDonnees: "", consentement: false, website: "",
   });
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
