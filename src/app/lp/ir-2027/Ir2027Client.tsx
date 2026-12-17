@@ -29,6 +29,7 @@ import {
   BarChart3,
   GraduationCap,
   ExternalLink,
+  Trophy,
 } from "lucide-react";
 import {
   REFORM_STATUS,
@@ -141,7 +142,10 @@ function CountUp({ target, suffix = "", duration = 1400 }: { target: number; suf
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
   const reduced = useReducedMotion();
-  const [value, setValue] = useState(reduced ? target : 0);
+  // La valeur finale est affichée dès le rendu initial (SSR compris), pour qu'elle soit
+  // présente dans le HTML même sans JavaScript ; l'effet ci-dessous rejoue uniquement,
+  // à l'affichage, un comptage visuel de 0 jusqu'à cette même valeur.
+  const [value, setValue] = useState(target);
 
   useEffect(() => {
     if (!inView || reduced) return;
@@ -149,6 +153,7 @@ function CountUp({ target, suffix = "", duration = 1400 }: { target: number; suf
     // pour éviter de saturer le thread principal sous contrainte CPU.
     const steps = 24;
     let current = 0;
+    setValue(0);
     const id = setInterval(() => {
       current += 1;
       const progress = Math.min(current / steps, 1);
@@ -301,8 +306,8 @@ function ChiffresClesSection() {
                 <CountUp target={SEUIL_EXONERATION.apres} suffix=" DH" />
               </p>
               <p className="relative text-xs text-secondary leading-relaxed">
-                contre {formatNumber(SEUIL_EXONERATION.avant)} DH aujourd&apos;hui — soit des salaires jusqu&apos;à environ{" "}
-                {formatNumber(SEUIL_EXONERATION.equivalentMensuelApprox)} DH/mois
+                contre {formatNumber(SEUIL_EXONERATION.avant)} DH aujourd&apos;hui — soit un revenu net imposable mensuel de{" "}
+                {formatNumber(SEUIL_EXONERATION.equivalentMensuelApprox)} DH
               </p>
             </div>
           </FadeIn>
@@ -642,8 +647,9 @@ function IndemnitesSection() {
             <span className="text-accent">à partir de {FRAIS_REMBOURSES.anneeNouvellesConditions}.</span>
           </h2>
           <p className="text-white/80 leading-relaxed max-w-2xl mx-auto text-center mb-12">
-            Les frais professionnels remboursés aux salariés (déplacement, mission, représentation...) restent
-            exonérés, mais leurs conditions d&apos;exonération évoluent à compter de {FRAIS_REMBOURSES.anneeNouvellesConditions}.
+            La définition des indemnités imposables évolue dès {FRAIS_REMBOURSES.anneeNouvelleDefinition}. À compter
+            de {FRAIS_REMBOURSES.anneeNouvellesConditions}, seules les indemnités correspondant à des frais effectifs
+            et justifiés resteront exonérées.
           </p>
         </FadeIn>
 
@@ -688,11 +694,12 @@ function IndemnitesSection() {
                     À partir de <span className="text-cta">{FRAIS_REMBOURSES.anneeNouvellesConditions}</span>
                   </h3>
                   <p className="text-sm text-secondary leading-relaxed">
-                    De{" "}
+                    Seules les indemnités correspondant à des{" "}
                     <span className="bg-accent/20 text-primary font-semibold px-1.5 py-0.5 rounded">
-                      nouvelles conditions d&apos;exonération
-                    </span>{" "}
-                    s&apos;appliqueront à ces frais professionnels remboursés.
+                      frais effectifs et justifiés
+                    </span>
+                    , engagés dans l&apos;intérêt exclusif de l&apos;employeur, resteront exonérées. Les indemnités
+                    permanentes constitueront des compléments de salaire imposables.
                   </p>
                 </div>
               </div>
@@ -738,8 +745,10 @@ function IndemnitesSection() {
 
             <span className="hidden sm:block w-px h-10 bg-slate-200 shrink-0" aria-hidden="true" />
             <p className="text-xs sm:text-sm text-center sm:text-left shrink-0 whitespace-nowrap">
-              <span className="font-bold text-primary">2027 – {FRAIS_REMBOURSES.anneeNouvellesConditions} : </span>
-              <span className="font-bold text-cta">nouvelles conditions</span>
+              <span className="font-bold text-primary">
+                {FRAIS_REMBOURSES.anneeNouvelleDefinition} → {FRAIS_REMBOURSES.anneeNouvellesConditions} :{" "}
+              </span>
+              <span className="font-bold text-cta">conditions renforcées</span>
             </p>
           </div>
         </FadeIn>
@@ -793,9 +802,9 @@ function AutresMesuresSection() {
                 <div>
                   <h3 className="font-bold text-primary text-base sm:text-lg mb-2">Réduction pour charges de famille</h3>
                   <p className="text-sm text-secondary leading-relaxed">
-                    Chaque personne à charge ouvre droit à une réduction d&apos;impôt de{" "}
-                    <span className="font-bold text-cta">{REDUCTION_CHARGES_FAMILLE.montantParPersonne} DH</span>, dans la
-                    limite d&apos;un plafond annuel de{" "}
+                    Chaque personne à charge éligible ouvre droit à une réduction d&apos;impôt de{" "}
+                    <span className="font-bold text-cta">{REDUCTION_CHARGES_FAMILLE.montantParPersonne} DH par an</span>,
+                    dans la limite d&apos;un plafond annuel de{" "}
                     <span className="font-bold text-cta">{formatNumber(REDUCTION_CHARGES_FAMILLE.plafondAnnuel)} DH</span>.
                   </p>
                 </div>
@@ -817,7 +826,9 @@ function AutresMesuresSection() {
                 <div>
                   <h3 className="font-bold text-primary text-base sm:text-lg mb-2">Exonération des indemnités de stage</h3>
                   <p className="text-sm text-secondary leading-relaxed">
-                    Les indemnités de stage concernées sont exonérées d&apos;IR jusqu&apos;à{" "}
+                    Pour les contrats éligibles conclus à compter du{" "}
+                    <span className="font-bold text-cta">{EXONERATION_STAGE.dateEligibilite}</span>, le plafond
+                    d&apos;exonération passe de {formatNumber(EXONERATION_STAGE.avantPlafondMensuelBrut)} à{" "}
                     <span className="font-bold text-cta">{formatNumber(EXONERATION_STAGE.plafondMensuelBrut)} DH</span> bruts
                     par mois.
                   </p>
@@ -928,6 +939,7 @@ const accompagnementSolutions = [
 
 const proofStats = [
   { icon: Clock, value: "30 ans", label: "d'expertise Sage au Maroc" },
+  { icon: Trophy, value: "Africa Partner of the Year 2026", label: "distinction Sage" },
   { icon: Cog, value: "Paramétrage", label: "inclus dans l'accompagnement" },
   { icon: Users, value: "Un consultant dédié", label: "pour votre entreprise" },
 ];
@@ -965,7 +977,7 @@ function AccompagnementSection() {
         </div>
 
         <FadeIn delay={0.2}>
-          <div className="flex flex-col sm:flex-row items-center sm:justify-center gap-6 sm:gap-12 bg-white rounded-2xl border border-slate-200 px-6 py-6">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-center sm:justify-center gap-6 sm:gap-x-10 sm:gap-y-5 bg-white rounded-2xl border border-slate-200 px-6 py-6">
             {proofStats.map((s) => (
               <div key={s.label} className="flex items-center gap-3">
                 <span className="w-12 h-12 rounded-xl bg-cta/10 flex items-center justify-center shrink-0">
@@ -1177,15 +1189,26 @@ function SourcesOfficiellesSection() {
                 <p className="text-sm text-secondary leading-relaxed mb-3">
                   Publiée au {SOURCE_OFFICIELLE.titre}, {SOURCE_OFFICIELLE.reference}.
                 </p>
-                <a
-                  href={SOURCE_OFFICIELLE.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-cta hover:text-cta-hover transition-colors"
-                >
-                  Consulter le portail du {SOURCE_OFFICIELLE.portail}
-                  <ExternalLink size={14} aria-hidden="true" />
-                </a>
+                <div className="flex flex-col gap-2">
+                  <a
+                    href={SOURCE_OFFICIELLE.urlTexte}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-cta hover:text-cta-hover transition-colors"
+                  >
+                    Télécharger le texte publié (PDF)
+                    <ExternalLink size={14} aria-hidden="true" />
+                  </a>
+                  <a
+                    href={SOURCE_OFFICIELLE.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-cta hover:text-cta-hover transition-colors"
+                  >
+                    Consulter le portail du {SOURCE_OFFICIELLE.portail}
+                    <ExternalLink size={14} aria-hidden="true" />
+                  </a>
+                </div>
               </div>
             </div>
           </div>

@@ -18,6 +18,7 @@ export const SOURCE_OFFICIELLE = {
   reference: `n° ${REFORM_STATUS.bulletinOfficielNumero} du ${REFORM_STATUS.datePublication}`,
   portail: "Secrétariat Général du Gouvernement (SGG)",
   url: "https://www.sgg.gov.ma",
+  urlTexte: "https://www.sgg.gov.ma/BO/AR/3111/2026/BO_7568-bis_Ar.pdf",
 };
 
 // Seuil d'exonération annuel (revenu net imposable)
@@ -67,34 +68,39 @@ export const TAUX_MARGINAL_TIMELINE = [
   { annee: 2031, tauxPct: 30 },
 ];
 
-// Frais professionnels remboursés aux salariés — nouvelles conditions d'exonération à partir de 2030.
+// Frais professionnels remboursés aux salariés — la définition des indemnités imposables
+// évolue dès 2027 ; des conditions d'exonération strictes s'appliquent à compter de 2030.
 export const FRAIS_REMBOURSES = {
+  anneeNouvelleDefinition: 2027,
   anneeNouvellesConditions: 2030,
   descriptionAvant:
     "Les frais professionnels remboursés aux salariés (déplacement, mission, représentation...) bénéficient d'une exonération sous les règles actuellement en vigueur.",
   descriptionApres:
-    "De nouvelles conditions d'exonération s'appliqueront à ces frais professionnels remboursés, avec une entrée en vigueur prévue en 2030.",
+    "Seules les indemnités correspondant à des frais effectifs et justifiés, engagés dans l'intérêt exclusif de l'employeur, pourront bénéficier de l'exonération. Les indemnités permanentes constitueront des compléments de salaire imposables.",
 };
 
-// Réduction d'IR pour charges de famille
+// Réduction d'IR pour charges de famille — par an et par personne à charge éligible
 export const REDUCTION_CHARGES_FAMILLE = {
   montantParPersonne: 700,
   plafondAnnuel: 4_200,
 };
 
-// Exonération des indemnités de stage
+// Exonération des indemnités de stage — plafond relevé pour les contrats éligibles
+// conclus à compter du 1er janvier 2027.
 export const EXONERATION_STAGE = {
+  avantPlafondMensuelBrut: 6_000,
   plafondMensuelBrut: 8_000,
+  dateEligibilite: "1er janvier 2027",
 };
 
 export const faqs: { q: string; a: string }[] = [
   {
-    q: "La réforme de l'IR 2027 est-elle déjà applicable ?",
-    a: `Oui. La Loi de Finances 2027 (n° ${REFORM_STATUS.loiNumero}) a été publiée au Bulletin officiel n° ${REFORM_STATUS.bulletinOfficielNumero} du ${REFORM_STATUS.datePublication}. Les dispositions relatives à l'impôt sur le revenu s'appliquent selon le calendrier prévu par le texte.`,
+    q: "Quand la réforme de l'IR 2027 entre-t-elle en vigueur ?",
+    a: `La Loi de Finances 2027 (n° ${REFORM_STATUS.loiNumero}) a été publiée au Bulletin officiel n° ${REFORM_STATUS.bulletinOfficielNumero} le ${REFORM_STATUS.datePublication}. Les principales mesures relatives à l'IR salarial entrent en vigueur le 1er janvier 2027.`,
   },
   {
     q: "Qui est concerné par le relèvement du seuil d'exonération ?",
-    a: "Le seuil d'exonération annuel passe de 40 000 DH à 60 000 DH de revenu net imposable dès 2027, ce qui correspond à des salaires jusqu'à environ 5 000 DH par mois.",
+    a: "Le seuil d'exonération annuel passe de 40 000 DH à 60 000 DH de revenu net imposable dès 2027, soit un revenu net imposable mensuel de 5 000 DH.",
   },
   {
     q: "Quel est le nouveau barème applicable en 2027 ?",
@@ -106,15 +112,15 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "Qu'est-ce qui change pour les frais professionnels remboursés aux salariés ?",
-    a: "De nouvelles conditions d'exonération s'appliqueront à ces frais professionnels remboursés (déplacement, mission, représentation...) à partir de 2030.",
+    a: "Dès 2027, la définition des indemnités imposables évolue. À compter de 2030, seules les indemnités correspondant à des frais effectifs et justifiés, engagés dans l'intérêt exclusif de l'employeur, resteront exonérées ; les indemnités permanentes constitueront des compléments de salaire imposables.",
   },
   {
     q: "Qu'est-ce que la réduction d'IR pour charges de famille ?",
-    a: "Chaque personne à charge ouvre droit à une réduction d'impôt de 700 DH, dans la limite d'un plafond annuel de 4 200 DH.",
+    a: "Chaque personne à charge éligible ouvre droit à une réduction d'impôt de 700 DH par an, dans la limite d'un plafond annuel de 4 200 DH.",
   },
   {
     q: "Les indemnités de stage sont-elles exonérées ?",
-    a: "Oui, les indemnités de stage concernées sont exonérées d'IR jusqu'à 8 000 DH bruts par mois.",
+    a: "Le plafond d'exonération des indemnités de stage passe de 6 000 à 8 000 DH bruts par mois, pour les contrats éligibles conclus à compter du 1er janvier 2027.",
   },
   {
     q: "Quel impact pour mon logiciel de paie ?",
