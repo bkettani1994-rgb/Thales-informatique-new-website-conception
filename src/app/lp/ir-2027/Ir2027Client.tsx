@@ -1106,16 +1106,26 @@ function ContactForm({ id }: { id?: string }) {
           <div className="grid sm:grid-cols-2 gap-3">
             <div>
               <label htmlFor="date-souhaitee-ir2027" className="block text-[11px] font-semibold text-secondary mb-1">
-                Date souhaitée (jj/mm/aaaa)
+                Date souhaitée
               </label>
-              <input
-                id="date-souhaitee-ir2027"
-                type="date"
-                value={form.dateSouhaitee}
-                min={firstBusinessDayIso()}
-                onChange={(e) => setField("dateSouhaitee", e.target.value)}
-                className={`${fieldClass} block`}
-              />
+              <div className="relative">
+                <input
+                  id="date-souhaitee-ir2027"
+                  type="date"
+                  value={form.dateSouhaitee}
+                  min={firstBusinessDayIso()}
+                  onChange={(e) => setField("dateSouhaitee", e.target.value)}
+                  className={`${fieldClass} peer block ${form.dateSouhaitee ? "" : "text-transparent focus:text-primary"}`}
+                />
+                {/* Repli visuel pour les navigateurs (Safari iOS notamment) qui n'affichent aucun
+                    indice de format sur un champ date vide : masqué dès que l'utilisateur saisit
+                    une valeur ou donne le focus au champ. */}
+                {!form.dateSouhaitee && (
+                  <span className="absolute inset-y-0 left-3.5 flex items-center text-sm text-slate-400 pointer-events-none peer-focus:hidden">
+                    jj / mm / aaaa
+                  </span>
+                )}
+              </div>
             </div>
             <div>
               <label htmlFor="creneau-souhaite-ir2027" className="block text-[11px] font-semibold text-secondary mb-1">
