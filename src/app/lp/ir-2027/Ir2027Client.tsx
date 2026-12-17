@@ -1104,25 +1104,35 @@ function ContactForm({ id }: { id?: string }) {
             Réservez un créneau d&apos;échange (optionnel)
           </p>
           <div className="grid sm:grid-cols-2 gap-3">
-            <input
-              type="date"
-              value={form.dateSouhaitee}
-              min={firstBusinessDayIso()}
-              onChange={(e) => setField("dateSouhaitee", e.target.value)}
-              className={fieldClass}
-              aria-label="Date souhaitée"
-            />
-            <select
-              value={form.creneauSouhaite}
-              onChange={(e) => setField("creneauSouhaite", e.target.value)}
-              className={fieldClass}
-              aria-label="Créneau horaire souhaité"
-            >
-              <option value="">Créneau horaire</option>
-              {CRENEAUX_HORAIRES.map((c) => (
-                <option key={c} value={c}>{c}</option>
-              ))}
-            </select>
+            <div>
+              <label htmlFor="date-souhaitee-ir2027" className="block text-[11px] font-semibold text-secondary mb-1">
+                Date souhaitée (jj/mm/aaaa)
+              </label>
+              <input
+                id="date-souhaitee-ir2027"
+                type="date"
+                value={form.dateSouhaitee}
+                min={firstBusinessDayIso()}
+                onChange={(e) => setField("dateSouhaitee", e.target.value)}
+                className={`${fieldClass} block`}
+              />
+            </div>
+            <div>
+              <label htmlFor="creneau-souhaite-ir2027" className="block text-[11px] font-semibold text-secondary mb-1">
+                Créneau horaire
+              </label>
+              <select
+                id="creneau-souhaite-ir2027"
+                value={form.creneauSouhaite}
+                onChange={(e) => setField("creneauSouhaite", e.target.value)}
+                className={`${fieldClass} block`}
+              >
+                <option value="">Choisir un créneau</option>
+                {CRENEAUX_HORAIRES.map((c) => (
+                  <option key={c} value={c}>{c}</option>
+                ))}
+              </select>
+            </div>
           </div>
           <p className="text-[11px] text-secondary mt-2">
             Du lundi au vendredi. Un consultant confirme le créneau par téléphone ou email.
