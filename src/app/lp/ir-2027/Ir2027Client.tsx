@@ -27,14 +27,21 @@ import {
   Megaphone,
   Calendar,
   BarChart3,
+  GraduationCap,
+  ExternalLink,
 } from "lucide-react";
 import {
   REFORM_STATUS,
+  SOURCE_OFFICIELLE,
   SEUIL_EXONERATION,
   FRAIS_PROFESSIONNELS,
-  BAREME_CIBLE,
+  BAREME_2027,
+  BAREME_2031,
+  BAREME_2031_ANNEE,
   TAUX_MARGINAL_TIMELINE,
-  INDEMNITES_PERMANENTES,
+  FRAIS_REMBOURSES,
+  REDUCTION_CHARGES_FAMILLE,
+  EXONERATION_STAGE,
   faqs,
 } from "./data";
 
@@ -160,7 +167,7 @@ function CountUp({ target, suffix = "", duration = 1400 }: { target: number; suf
 }
 
 /* ─────────────────────────────────────────────────────────
-   Bandeau d'information légale — statut de la loi, discret et dismissible
+   Bandeau d'information légale — référence de publication au Bulletin officiel
 ───────────────────────────────────────────────────────── */
 
 function DisclaimerBar() {
@@ -175,11 +182,11 @@ function DisclaimerBar() {
         <p className="text-[11px] sm:text-xs lg:text-sm text-white leading-snug lg:whitespace-nowrap min-w-0 text-center">
           <span className="font-bold">
             <span className="hidden lg:inline">
-              Loi de Finances 2027 n° {REFORM_STATUS.loiNumero} adoptée le {REFORM_STATUS.dateAdoption}
+              Loi de Finances 2027 n° {REFORM_STATUS.loiNumero} publiée au BO n° {REFORM_STATUS.bulletinOfficielNumero}
             </span>
-            <span className="lg:hidden">Loi de Finances 2027 n° {REFORM_STATUS.loiNumero} adoptée le 7 déc. 2026</span>
+            <span className="lg:hidden">Loi de Finances 2027 n° {REFORM_STATUS.loiNumero} publiée au BO n° {REFORM_STATUS.bulletinOfficielNumero}</span>
           </span>
-          <span className="text-white/90"> — en attente du BO, chiffres provisoires.</span>
+          <span className="text-white/90"> du {REFORM_STATUS.datePublication}.</span>
         </p>
       </div>
     </div>
@@ -191,8 +198,8 @@ function DisclaimerBar() {
 ───────────────────────────────────────────────────────── */
 
 const heroTrustItems = [
-  { icon: ShieldCheck, text: "Sources publiques vérifiées" },
-  { icon: RefreshCcw, text: "Données mises à jour au fil du texte" },
+  { icon: ShieldCheck, text: "Conforme au texte publié au Bulletin officiel" },
+  { icon: RefreshCcw, text: "Données à jour" },
   { icon: Cog, text: "Paramétrage Sage Paie & Factorial" },
 ];
 
@@ -230,9 +237,10 @@ function Hero() {
           <span>Votre paie doit changer avec lui.</span>
         </h1>
         <p>
-          Seuil d&apos;exonération relevé, nouveau barème à trois tranches, frais professionnels revalorisés,
-          indemnités progressivement imposables : la réforme de l&apos;IR prévue par la Loi de Finances 2027
-          va transformer le bulletin de paie de vos salariés. Thalès Informatique vous aide à anticiper.
+          Seuil d&apos;exonération relevé à 60 000 DH, nouveau barème progressif à cinq tranches, frais
+          professionnels revalorisés à 45 %, réduction pour charges de famille et exonération des indemnités de
+          stage : la réforme de l&apos;IR, publiée par la Loi de Finances 2027, transforme le bulletin de paie de
+          vos salariés. Thalès Informatique vous aide à anticiper.
         </p>
         <button onClick={() => scrollToForm("hero")}>Demander un accompagnement</button>
         <ul>
@@ -313,7 +321,7 @@ function ChiffresClesSection() {
                 <CountUp target={FRAIS_PROFESSIONNELS.apresTauxPct} suffix=" %" />
               </p>
               <p className="relative text-xs text-secondary leading-relaxed">
-                de déduction forfaitaire, contre {FRAIS_PROFESSIONNELS.avantLabel} actuellement
+                de déduction forfaitaire ({FRAIS_PROFESSIONNELS.regime}), contre {FRAIS_PROFESSIONNELS.avantLabel} auparavant
               </p>
             </div>
           </FadeIn>
@@ -350,32 +358,33 @@ function BaremeBarVisual() {
   const inView = useInView(ref, { once: true, margin: "-60px" });
   const reduced = useReducedMotion();
   // Largeurs proportionnelles illustratives (la dernière tranche est ouverte, largeur forfaitaire)
-  const widths = [14, 24, 32, 30];
-  const colors = ["bg-slate-200", "bg-accent/70", "bg-cta", "bg-cta-hover"];
+  const widths = [22, 12, 10, 18, 38];
+  const colors = ["bg-slate-200", "bg-accent/50", "bg-accent/80", "bg-cta", "bg-cta-hover"];
 
   return (
     <div ref={ref}>
       <div className="flex w-full h-10 sm:h-12 rounded-xl overflow-hidden border border-slate-200">
-        {BAREME_CIBLE.map((t, i) => (
+        {BAREME_2027.map((t, i) => (
           <motion.div
             key={t.label}
             initial={reduced ? false : { width: 0 }}
             animate={inView ? { width: `${widths[i]}%` } : {}}
-            transition={{ duration: 0.6, delay: i * 0.12, ease: "easeOut" }}
+            transition={{ duration: 0.6, delay: i * 0.1, ease: "easeOut" }}
             style={reduced ? { width: `${widths[i]}%` } : undefined}
             className={`h-full flex items-center justify-center ${colors[i]}`}
           >
-            <span className={`text-[11px] sm:text-xs font-bold ${i === 0 ? "text-slate-500" : "text-white"}`}>
+            <span className={`text-[10px] sm:text-xs font-bold ${i === 0 ? "text-slate-500" : "text-white"}`}>
               {t.label}
             </span>
           </motion.div>
         ))}
       </div>
-      <div className="flex justify-between mt-2 text-[10px] sm:text-xs text-secondary">
-        <span>0 DH</span>
-        <span>60 000 DH</span>
-        <span>150 000 DH</span>
-        <span>500 000 DH</span>
+      <div className="flex justify-between mt-2 text-[9px] sm:text-xs text-secondary">
+        <span>0</span>
+        <span>60k</span>
+        <span>80k</span>
+        <span>100k</span>
+        <span>180k DH</span>
         <span>+</span>
       </div>
     </div>
@@ -393,28 +402,29 @@ function BaremeSection() {
             <span className="w-8 h-0.5 bg-accent rounded-full" aria-hidden="true" />
           </div>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold leading-tight text-center mb-4">
-            <span className="text-white">Une structure simplifiée</span>
+            <span className="text-white">Un barème progressif</span>
             <br />
-            <span className="text-accent">à trois tranches.</span>
+            <span className="text-accent">dès 2027.</span>
           </h2>
           <p className="text-white/80 leading-relaxed max-w-2xl mx-auto text-center mb-12">
-            Le texte prévoit un barème cible à trois tranches (10 %, 20 %, 30 %). Son taux marginal le plus élevé
-            n&apos;atteint toutefois pas 30 % dès 2027 : il baisse progressivement jusqu&apos;en 2030-2031
+            Le barème 2027 comprend cinq tranches, de l&apos;exonération totale jusqu&apos;à 60 000 DH au taux
+            marginal de 37 % au-delà de 180 000 DH. Le barème définitif à trois tranches imposables ({BAREME_2031[1].tauxPct} %,{" "}
+            {BAREME_2031[2].tauxPct} %, {BAREME_2031[3].tauxPct} %) s&apos;appliquera à partir de {BAREME_2031_ANNEE}{" "}
             (voir la trajectoire ci-dessous).
           </p>
         </FadeIn>
 
         <FadeIn delay={0.1}>
           <div className="bg-white rounded-2xl shadow-lg p-6 sm:p-8 mb-10">
-            <p className="text-xs font-bold text-secondary uppercase tracking-widest mb-4">Barème cible — tranches annuelles</p>
+            <p className="text-xs font-bold text-secondary uppercase tracking-widest mb-4">Barème 2027 — tranches annuelles</p>
             <BaremeBarVisual />
           </div>
         </FadeIn>
 
         <FadeIn delay={0.15}>
-          <div className="grid sm:grid-cols-2 gap-5">
+          <div className="grid sm:grid-cols-2 gap-5 mb-6">
             <div className="bg-white/10 backdrop-blur-sm rounded-2xl border border-white/20 p-6">
-              <p className="text-xs font-bold text-white/70 uppercase tracking-widest mb-4">Avant (barème actuel)</p>
+              <p className="text-xs font-bold text-white/70 uppercase tracking-widest mb-4">Avant</p>
               <ul className="space-y-3 text-sm text-white">
                 <li className="flex items-center justify-between gap-3">
                   <span className="text-white/70">Seuil d&apos;exonération</span>
@@ -427,7 +437,7 @@ function BaremeSection() {
               </ul>
             </div>
             <div className="bg-white rounded-2xl shadow-lg p-6">
-              <p className="text-xs font-bold text-cta uppercase tracking-widest mb-4">Après (barème cible 2027)</p>
+              <p className="text-xs font-bold text-cta uppercase tracking-widest mb-4">Après (barème 2027)</p>
               <ul className="space-y-3 text-sm text-primary">
                 <li className="flex items-center justify-between gap-3">
                   <span className="text-secondary">Seuil d&apos;exonération</span>
@@ -439,6 +449,16 @@ function BaremeSection() {
                 </li>
               </ul>
             </div>
+          </div>
+        </FadeIn>
+
+        <FadeIn delay={0.2}>
+          <div className="flex items-center justify-center gap-3 bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl px-5 py-4 text-center">
+            <Scale size={18} className="text-accent shrink-0" aria-hidden="true" />
+            <p className="text-sm text-white">
+              À partir de <span className="font-bold text-accent">{BAREME_2031_ANNEE}</span> : barème définitif à
+              trois tranches imposables ({BAREME_2031[1].tauxPct} %, {BAREME_2031[2].tauxPct} %, {BAREME_2031[3].tauxPct} %).
+            </p>
           </div>
         </FadeIn>
       </div>
@@ -485,7 +505,7 @@ function TimelineSection() {
             <span className="text-cta">de 2027 à 2031.</span>
           </h2>
           <p className="text-secondary max-w-2xl mx-auto mb-12">
-            Cliquez sur une année pour voir le taux marginal (tranche la plus élevée) communiqué à ce jour.
+            Cliquez sur une année pour voir le taux marginal (tranche la plus élevée) applicable.
           </p>
         </FadeIn>
 
@@ -504,9 +524,7 @@ function TimelineSection() {
                     className={`relative z-10 w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center text-xs sm:text-sm font-bold border-2 transition-all duration-200 ${
                       selected === i
                         ? "bg-gradient-to-br from-cta to-cta-hover border-cta text-white shadow-lg shadow-cta/30 scale-110"
-                        : t.confirme
-                        ? "bg-white border-accent/40 text-primary group-hover:border-cta"
-                        : "bg-white border-dashed border-slate-300 text-slate-400 group-hover:border-slate-400"
+                        : "bg-white border-accent/40 text-primary group-hover:border-cta"
                     }`}
                   >
                     {t.annee}
@@ -522,7 +540,7 @@ function TimelineSection() {
                       selected === i ? "bg-cta text-white" : "bg-accent/10 text-primary"
                     }`}
                   >
-                    {t.tauxPct !== null ? `${t.tauxPct} %` : "—"}
+                    {t.tauxPct} %
                   </span>
                 </button>
               ))}
@@ -547,17 +565,8 @@ function TimelineSection() {
                   transition={{ duration: 0.25 }}
                   className="text-left"
                 >
-                  {active.tauxPct !== null ? (
-                    <>
-                      <p className="text-sm text-secondary mb-1">Taux marginal en {active.annee}</p>
-                      <p className="text-4xl sm:text-5xl font-black text-cta">{active.tauxPct} %</p>
-                    </>
-                  ) : (
-                    <>
-                      <p className="text-sm text-secondary mb-1">Taux marginal en {active.annee}</p>
-                      <p className="text-lg font-semibold text-secondary">Valeur non communiquée à ce jour</p>
-                    </>
-                  )}
+                  <p className="text-sm text-secondary mb-1">Taux marginal en {active.annee}</p>
+                  <p className="text-4xl sm:text-5xl font-black text-cta">{active.tauxPct} %</p>
                 </motion.div>
               </AnimatePresence>
             </div>
@@ -569,7 +578,7 @@ function TimelineSection() {
 }
 
 /* ─────────────────────────────────────────────────────────
-   Indemnités permanentes
+   Frais professionnels remboursés
 ───────────────────────────────────────────────────────── */
 
 function IndemnitesSection() {
@@ -591,16 +600,17 @@ function IndemnitesSection() {
         <FadeIn>
           <div className="flex items-center justify-center gap-3 mb-3">
             <span className="w-8 h-0.5 bg-accent rounded-full" aria-hidden="true" />
-            <p className="text-xs font-bold text-accent uppercase tracking-widest">Indemnités permanentes</p>
+            <p className="text-xs font-bold text-accent uppercase tracking-widest">Frais professionnels remboursés</p>
             <span className="w-8 h-0.5 bg-accent rounded-full" aria-hidden="true" />
           </div>
           <h2 className="text-2xl sm:text-3xl font-bold leading-tight text-center mb-4">
-            <span className="text-white">Une intégration progressive</span>
+            <span className="text-white">De nouvelles conditions d&apos;exonération</span>
             <br />
-            <span className="text-accent">dans le revenu imposable.</span>
+            <span className="text-accent">à partir de {FRAIS_REMBOURSES.anneeNouvellesConditions}.</span>
           </h2>
           <p className="text-white/80 leading-relaxed max-w-2xl mx-auto text-center mb-12">
-            {INDEMNITES_PERMANENTES.description}
+            Les frais professionnels remboursés aux salariés (déplacement, mission, représentation...) restent
+            exonérés, mais leurs conditions d&apos;exonération évoluent à compter de {FRAIS_REMBOURSES.anneeNouvellesConditions}.
           </p>
         </FadeIn>
 
@@ -618,10 +628,7 @@ function IndemnitesSection() {
                 </span>
                 <div>
                   <h3 className="font-bold text-primary text-base sm:text-lg mb-2">Aujourd&apos;hui</h3>
-                  <p className="text-sm text-secondary leading-relaxed">
-                    Les indemnités permanentes bénéficient généralement d&apos;un traitement distinct du salaire de
-                    base dans le calcul du revenu imposable.
-                  </p>
+                  <p className="text-sm text-secondary leading-relaxed">{FRAIS_REMBOURSES.descriptionAvant}</p>
                 </div>
               </div>
             </div>
@@ -645,15 +652,14 @@ function IndemnitesSection() {
                 </span>
                 <div>
                   <h3 className="font-bold text-primary text-base sm:text-lg mb-2">
-                    Demain <span className="text-cta">(jusqu&apos;en {INDEMNITES_PERMANENTES.anneeApplicationPleine})</span>
+                    À partir de <span className="text-cta">{FRAIS_REMBOURSES.anneeNouvellesConditions}</span>
                   </h3>
                   <p className="text-sm text-secondary leading-relaxed">
-                    Elles seront traitées comme des compléments de salaire imposables, avec une intégration
-                    progressive jusqu&apos;à une{" "}
+                    De{" "}
                     <span className="bg-accent/20 text-primary font-semibold px-1.5 py-0.5 rounded">
-                      application pleine en {INDEMNITES_PERMANENTES.anneeApplicationPleine}
-                    </span>
-                    .
+                      nouvelles conditions d&apos;exonération
+                    </span>{" "}
+                    s&apos;appliqueront à ces frais professionnels remboursés.
                   </p>
                 </div>
               </div>
@@ -675,7 +681,7 @@ function IndemnitesSection() {
               <span className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center">
                 <Calendar size={18} className="text-cta" aria-hidden="true" />
               </span>
-              <span className="text-sm font-bold text-primary whitespace-nowrap">Période d&apos;intégration</span>
+              <span className="text-sm font-bold text-primary whitespace-nowrap">Échéance</span>
             </div>
 
             <div className="relative h-2 w-full sm:flex-1 rounded-full bg-slate-200">
@@ -699,11 +705,94 @@ function IndemnitesSection() {
 
             <span className="hidden sm:block w-px h-10 bg-slate-200 shrink-0" aria-hidden="true" />
             <p className="text-xs sm:text-sm text-center sm:text-left shrink-0 whitespace-nowrap">
-              <span className="font-bold text-primary">2027 – {INDEMNITES_PERMANENTES.anneeApplicationPleine} : </span>
-              <span className="font-bold text-cta">application pleine</span>
+              <span className="font-bold text-primary">2027 – {FRAIS_REMBOURSES.anneeNouvellesConditions} : </span>
+              <span className="font-bold text-cta">nouvelles conditions</span>
             </p>
           </div>
         </FadeIn>
+      </div>
+    </section>
+  );
+}
+
+/* ─────────────────────────────────────────────────────────
+   Autres mesures — charges de famille & indemnités de stage
+───────────────────────────────────────────────────────── */
+
+function AutresMesuresSection() {
+  return (
+    <section className="relative overflow-hidden py-16 lg:py-20 bg-bg" id="autres-mesures">
+      <div
+        aria-hidden="true"
+        className="absolute -top-24 -right-24 w-80 h-80 rounded-full pointer-events-none"
+        style={{ background: "radial-gradient(circle, rgba(56,189,248,.13) 0%, transparent 70%)" }}
+      />
+      <div
+        aria-hidden="true"
+        className="absolute -bottom-24 -left-24 w-96 h-96 rounded-full pointer-events-none"
+        style={{ background: "radial-gradient(circle, rgba(3,105,161,.10) 0%, transparent 70%)" }}
+      />
+
+      <div className="relative max-w-5xl mx-auto px-4 sm:px-6">
+        <FadeIn>
+          <div className="flex items-center justify-center gap-3 mb-3">
+            <span className="w-8 h-0.5 bg-cta rounded-full" aria-hidden="true" />
+            <p className="text-xs font-bold text-cta uppercase tracking-widest">Autres mesures de la réforme</p>
+            <span className="w-8 h-0.5 bg-cta rounded-full" aria-hidden="true" />
+          </div>
+          <h2 className="text-2xl sm:text-3xl font-bold text-primary text-center mb-10">
+            Deux mesures supplémentaires <span className="text-cta">à connaître.</span>
+          </h2>
+        </FadeIn>
+
+        <div className="grid sm:grid-cols-2 gap-5">
+          <FadeIn delay={0}>
+            <div className="relative overflow-hidden card-hover bg-white rounded-2xl border border-slate-100 shadow-lg shadow-slate-200/70 h-full p-6 sm:p-7">
+              <div
+                aria-hidden="true"
+                className="absolute -bottom-8 -right-8 w-28 h-28 rounded-full pointer-events-none"
+                style={{ background: "radial-gradient(circle, rgba(56,189,248,.16) 0%, transparent 70%)" }}
+              />
+              <div className="relative flex items-start gap-4">
+                <span className="shrink-0 w-12 h-12 rounded-2xl bg-accent/10 flex items-center justify-center">
+                  <Users size={22} className="text-cta" aria-hidden="true" />
+                </span>
+                <div>
+                  <h3 className="font-bold text-primary text-base sm:text-lg mb-2">Réduction pour charges de famille</h3>
+                  <p className="text-sm text-secondary leading-relaxed">
+                    Chaque personne à charge ouvre droit à une réduction d&apos;impôt de{" "}
+                    <span className="font-bold text-cta">{REDUCTION_CHARGES_FAMILLE.montantParPersonne} DH</span>, dans la
+                    limite d&apos;un plafond annuel de{" "}
+                    <span className="font-bold text-cta">{formatNumber(REDUCTION_CHARGES_FAMILLE.plafondAnnuel)} DH</span>.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </FadeIn>
+
+          <FadeIn delay={0.1}>
+            <div className="relative overflow-hidden card-hover bg-white rounded-2xl border border-slate-100 shadow-lg shadow-slate-200/70 h-full p-6 sm:p-7">
+              <div
+                aria-hidden="true"
+                className="absolute -bottom-8 -right-8 w-28 h-28 rounded-full pointer-events-none"
+                style={{ background: "radial-gradient(circle, rgba(56,189,248,.16) 0%, transparent 70%)" }}
+              />
+              <div className="relative flex items-start gap-4">
+                <span className="shrink-0 w-12 h-12 rounded-2xl bg-accent/10 flex items-center justify-center">
+                  <GraduationCap size={22} className="text-cta" aria-hidden="true" />
+                </span>
+                <div>
+                  <h3 className="font-bold text-primary text-base sm:text-lg mb-2">Exonération des indemnités de stage</h3>
+                  <p className="text-sm text-secondary leading-relaxed">
+                    Les indemnités de stage concernées sont exonérées d&apos;IR jusqu&apos;à{" "}
+                    <span className="font-bold text-cta">{formatNumber(EXONERATION_STAGE.plafondMensuelBrut)} DH</span> bruts
+                    par mois.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </FadeIn>
+        </div>
       </div>
     </section>
   );
@@ -722,7 +811,7 @@ const impacts = [
   {
     icon: Calculator,
     title: "Mettre à jour le barème de calcul",
-    desc: "Intégrer les nouvelles tranches et leur trajectoire de taux marginal.",
+    desc: "Intégrer les cinq tranches 2027, la trajectoire de taux marginal et la réduction pour charges de famille.",
   },
   {
     icon: Percent,
@@ -731,8 +820,8 @@ const impacts = [
   },
   {
     icon: FileText,
-    title: "Revoir le traitement des indemnités",
-    desc: "Anticiper l'intégration progressive des indemnités permanentes dans le revenu imposable.",
+    title: "Revoir les frais professionnels remboursés",
+    desc: "Anticiper les nouvelles conditions d'exonération applicables à partir de 2030.",
   },
   {
     icon: Megaphone,
@@ -741,8 +830,8 @@ const impacts = [
   },
   {
     icon: RefreshCcw,
-    title: "Tester avant bascule",
-    desc: "Valider le nouveau paramétrage avant son entrée en vigueur officielle.",
+    title: "Suivre les prochaines échéances",
+    desc: "Préparer les évolutions de taux et de barème prévues en 2028, 2029, 2030 et 2031.",
   },
 ];
 
@@ -800,7 +889,7 @@ const accompagnementSolutions = [
   {
     name: "Veille réglementaire",
     icon: ShieldCheck,
-    desc: "Un suivi continu du texte jusqu'à sa publication officielle, pour une mise à jour au bon moment.",
+    desc: "Un suivi continu des textes d'application pour anticiper chaque échéance (2028, 2029, 2030, 2031).",
   },
 ];
 
@@ -1019,6 +1108,55 @@ function FaqSection() {
 }
 
 /* ─────────────────────────────────────────────────────────
+   Sources officielles
+───────────────────────────────────────────────────────── */
+
+function SourcesOfficiellesSection() {
+  return (
+    <section className="py-16 lg:py-20 bg-white" id="sources">
+      <div className="max-w-2xl mx-auto px-4 sm:px-6">
+        <FadeIn>
+          <div className="flex items-center justify-center gap-2 mb-3">
+            <span className="w-8 h-0.5 bg-cta rounded-full" aria-hidden="true" />
+            <p className="text-xs font-bold text-cta uppercase tracking-widest">Sources officielles</p>
+          </div>
+          <h2 className="text-2xl sm:text-3xl font-bold text-primary text-center mb-10">
+            Un texte publié, une information vérifiable.
+          </h2>
+        </FadeIn>
+
+        <FadeIn delay={0.1}>
+          <div className="bg-bg rounded-2xl border border-slate-200 p-6 sm:p-7">
+            <div className="flex items-start gap-4">
+              <span className="shrink-0 w-12 h-12 rounded-2xl bg-cta/10 flex items-center justify-center">
+                <FileText size={22} className="text-cta" aria-hidden="true" />
+              </span>
+              <div>
+                <h3 className="font-bold text-primary text-base mb-1">
+                  Loi de Finances 2027 n° {REFORM_STATUS.loiNumero}
+                </h3>
+                <p className="text-sm text-secondary leading-relaxed mb-3">
+                  Publiée au {SOURCE_OFFICIELLE.titre}, {SOURCE_OFFICIELLE.reference}.
+                </p>
+                <a
+                  href={SOURCE_OFFICIELLE.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-cta hover:text-cta-hover transition-colors"
+                >
+                  Consulter le portail du {SOURCE_OFFICIELLE.portail}
+                  <ExternalLink size={14} aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </FadeIn>
+      </div>
+    </section>
+  );
+}
+
+/* ─────────────────────────────────────────────────────────
    Footer — version allégée dédiée aux landing pages (cf. /lp/ras-tva)
 ───────────────────────────────────────────────────────── */
 
@@ -1129,6 +1267,7 @@ const navItems = [
   { id: "trajectoire", label: "Trajectoire" },
   { id: "impact-entreprises", label: "Impact" },
   { id: "faq", label: "FAQ" },
+  { id: "sources", label: "Sources" },
 ];
 
 /* ─────────────────────────────────────────────────────────
@@ -1252,10 +1391,12 @@ export default function Ir2027Client() {
         <BaremeSection />
         <TimelineSection />
         <IndemnitesSection />
+        <AutresMesuresSection />
         <ImpactEntreprisesSection />
         <AccompagnementSection />
         <FormSection />
         <FaqSection />
+        <SourcesOfficiellesSection />
         <LpFooter />
       </main>
 

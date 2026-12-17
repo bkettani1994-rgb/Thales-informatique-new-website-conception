@@ -6,7 +6,7 @@ const SITE_URL = "https://thales.ma";
 const OG_IMAGE = "https://res.cloudinary.com/dmutnjgp8/image/upload/v1780666585/thales_logo_bleu_petit_bjyxww.png";
 const TITLE = "Réforme de l'IR 2027 au Maroc : nouveau barème et impact paie | Thalès Informatique";
 const DESCRIPTION =
-  "Loi de Finances 2027 : nouveau seuil d'exonération, barème de l'IR à 3 tranches, frais professionnels à 45 % et intégration des indemnités. Anticipez l'impact sur votre paie.";
+  "Loi de Finances 2027 (BO n° 7568 bis) : nouveau barème de l'IR, seuil d'exonération à 60 000 DH, frais professionnels à 45 %, réduction pour charges de famille. Anticipez l'impact sur votre paie.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -49,6 +49,8 @@ const articleSchema = {
   url: `${SITE_URL}/lp/ir-2027`,
   inLanguage: "fr-MA",
   about: `Loi de Finances 2027 n° ${REFORM_STATUS.loiNumero} — réforme de l'impôt sur le revenu au Maroc`,
+  datePublished: "2026-12-11",
+  dateModified: "2026-12-17",
   publisher: {
     "@type": "Organization",
     name: "Thalès Informatique",
