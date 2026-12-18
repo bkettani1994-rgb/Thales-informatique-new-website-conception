@@ -239,7 +239,7 @@ const heroTrustItems = [
 ];
 
 const HERO_BG_DESKTOP =
-  "https://res.cloudinary.com/dmutnjgp8/image/upload/v1797509128/R%C3%A9forme_de_l_IR_2027_au_Maroc_qvabys.webp";
+  "https://res.cloudinary.com/dmutnjgp8/image/upload/v1797608192/R%C3%A9forme_de_l_IR_2027___trois_changements_cl%C3%A9s_ymibmq.webp";
 const HERO_BG_MOBILE =
   "https://res.cloudinary.com/dmutnjgp8/image/upload/v1797354019/R%C3%A9forme_de_l_IR_2027___votre_paie_%C3%A9volue_Thales_Informatique_rdf2mc.webp";
 
@@ -258,7 +258,7 @@ function Hero() {
       />
       <img
         src={HERO_BG_DESKTOP}
-        alt="Réforme de l'IR 2027 au Maroc — Thalès Informatique"
+        alt="Réforme de l'IR 2027 : trois changements clés — Thalès Informatique"
         width={1920}
         height={773}
         className="hidden lg:block w-full h-auto"
