@@ -30,6 +30,7 @@ import {
   GraduationCap,
   ExternalLink,
   Trophy,
+  Briefcase,
 } from "lucide-react";
 import {
   REFORM_STATUS,
@@ -320,63 +321,74 @@ function ChiffresClesSection() {
 
         <div className="grid sm:grid-cols-3 gap-5">
           <FadeIn delay={0}>
-            <div className="relative overflow-hidden card-hover bg-white rounded-2xl border border-slate-100 shadow-lg shadow-slate-200/70 h-full p-6 sm:p-7 text-center">
+            <div className="relative overflow-hidden card-hover bg-white rounded-2xl border border-slate-100 shadow-lg shadow-slate-200/70 h-full p-6 sm:p-7 text-center flex flex-col">
               <div
                 aria-hidden="true"
                 className="absolute -bottom-8 -left-8 w-28 h-28 rounded-full pointer-events-none"
                 style={{ background: "radial-gradient(circle, rgba(56,189,248,.16) 0%, transparent 70%)" }}
               />
-              <span className="relative inline-flex w-14 h-14 rounded-2xl bg-accent/10 items-center justify-center mb-4">
-                <Banknote size={26} className="text-cta" aria-hidden="true" />
+              <span className="relative inline-flex w-14 h-14 rounded-2xl bg-accent/10 items-center justify-center mb-4 self-center">
+                <BarChart3 size={26} className="text-cta" aria-hidden="true" />
               </span>
-              <p className="relative text-sm font-bold text-primary mb-3">Seuil d&apos;exonération</p>
-              <p className="relative inline-flex items-center justify-center px-6 py-2.5 rounded-xl bg-accent/10 text-3xl sm:text-4xl font-black text-primary mb-3">
+              <p className="relative inline-flex items-center justify-center px-6 py-2.5 rounded-xl bg-accent/10 text-3xl sm:text-4xl font-black text-primary mb-3 self-center">
                 <CountUp target={SEUIL_EXONERATION.apres} suffix=" DH" />
               </p>
+              <p className="relative text-sm font-bold text-primary mb-3">Nouveau seuil d&apos;exonération annuel</p>
               <p className="relative text-xs text-secondary leading-relaxed">
-                contre {formatNumber(SEUIL_EXONERATION.avant)} DH aujourd&apos;hui — soit un revenu net imposable mensuel de{" "}
-                {formatNumber(SEUIL_EXONERATION.equivalentMensuelApprox)} DH
+                Contre {formatNumber(SEUIL_EXONERATION.avant)} DH en 2026, soit un revenu net imposable mensuel de{" "}
+                {formatNumber(SEUIL_EXONERATION.equivalentMensuelApprox)} DH.{" "}
+                Un nouveau barème progressif à cinq tranches s&apos;applique dès janvier 2027.
               </p>
             </div>
           </FadeIn>
 
           <FadeIn delay={0.1}>
-            <div className="relative overflow-hidden card-hover bg-white rounded-2xl border border-slate-100 shadow-lg shadow-slate-200/70 h-full p-6 sm:p-7 text-center">
+            <div className="relative overflow-hidden card-hover bg-white rounded-2xl border border-slate-100 shadow-lg shadow-slate-200/70 h-full p-6 sm:p-7 text-center flex flex-col">
               <div
                 aria-hidden="true"
                 className="absolute -bottom-8 -left-8 w-28 h-28 rounded-full pointer-events-none"
                 style={{ background: "radial-gradient(circle, rgba(56,189,248,.16) 0%, transparent 70%)" }}
               />
-              <span className="relative inline-flex w-14 h-14 rounded-2xl bg-accent/10 items-center justify-center mb-4">
-                <Percent size={26} className="text-cta" aria-hidden="true" />
+              <span className="relative inline-flex w-14 h-14 rounded-2xl bg-accent/10 items-center justify-center mb-4 self-center">
+                <Briefcase size={26} className="text-cta" aria-hidden="true" />
               </span>
-              <p className="relative text-sm font-bold text-primary mb-3">Frais professionnels</p>
-              <p className="relative inline-flex items-center justify-center px-6 py-2.5 rounded-xl bg-accent/10 text-3xl sm:text-4xl font-black text-primary mb-3">
+              <p className="relative inline-flex items-center justify-center px-6 py-2.5 rounded-xl bg-accent/10 text-3xl sm:text-4xl font-black text-primary mb-3 self-center">
                 <CountUp target={FRAIS_PROFESSIONNELS.apresTauxPct} suffix=" %" />
               </p>
-              <p className="relative text-xs text-secondary leading-relaxed">
-                de déduction forfaitaire ({FRAIS_PROFESSIONNELS.regime}), contre {FRAIS_PROFESSIONNELS.avantLabel} auparavant
+              <p className="relative text-sm font-bold text-primary mb-3">
+                Nouveau taux de déduction forfaitaire ({FRAIS_PROFESSIONNELS.regime})
               </p>
+              <p className="relative text-xs text-secondary leading-relaxed mb-4">
+                Contre {FRAIS_PROFESSIONNELS.avantLabel} auparavant.
+              </p>
+              <span className="relative inline-flex self-center mt-auto items-center gap-1.5 bg-accent/10 text-cta text-[11px] font-bold px-3 py-1.5 rounded-full">
+                Plafond annuel de {formatNumber(FRAIS_PROFESSIONNELS.plafondAnnuel)} DH
+              </span>
             </div>
           </FadeIn>
 
           <FadeIn delay={0.2}>
-            <div className="relative overflow-hidden card-hover bg-white rounded-2xl border border-slate-100 shadow-lg shadow-slate-200/70 h-full p-6 sm:p-7 text-center">
+            <div className="relative overflow-hidden card-hover bg-white rounded-2xl border border-slate-100 shadow-lg shadow-slate-200/70 h-full p-6 sm:p-7 text-center flex flex-col">
               <div
                 aria-hidden="true"
                 className="absolute -bottom-8 -left-8 w-28 h-28 rounded-full pointer-events-none"
                 style={{ background: "radial-gradient(circle, rgba(56,189,248,.16) 0%, transparent 70%)" }}
               />
-              <span className="relative inline-flex w-14 h-14 rounded-2xl bg-accent/10 items-center justify-center mb-4">
-                <Scale size={26} className="text-cta" aria-hidden="true" />
+              <span className="relative inline-flex w-14 h-14 rounded-2xl bg-accent/10 items-center justify-center mb-4 self-center">
+                <Users size={26} className="text-cta" aria-hidden="true" />
               </span>
-              <p className="relative text-sm font-bold text-primary mb-3">Plafond annuel</p>
-              <p className="relative inline-flex items-center justify-center px-6 py-2.5 rounded-xl bg-accent/10 text-3xl sm:text-4xl font-black text-primary mb-3">
-                <CountUp target={FRAIS_PROFESSIONNELS.plafondAnnuel} suffix=" DH" />
+              <p className="relative inline-flex items-center justify-center px-6 py-2.5 rounded-xl bg-accent/10 text-3xl sm:text-4xl font-black text-primary mb-3 self-center">
+                <CountUp target={REDUCTION_CHARGES_FAMILLE.montantParPersonne} suffix=" DH/an" />
               </p>
-              <p className="relative text-xs text-secondary leading-relaxed">
-                plafond inchangé, applicable au nouveau taux de {FRAIS_PROFESSIONNELS.apresTauxPct} %
+              <p className="relative text-sm font-bold text-primary mb-3">
+                Réduction d&apos;IR par personne à charge éligible
               </p>
+              <p className="relative text-xs text-secondary leading-relaxed mb-4">
+                Contre {formatNumber(REDUCTION_CHARGES_FAMILLE.avantMontantParPersonne)} DH auparavant.
+              </p>
+              <span className="relative inline-flex self-center mt-auto items-center gap-1.5 bg-accent/10 text-cta text-[11px] font-bold px-3 py-1.5 rounded-full">
+                Plafond annuel de {formatNumber(REDUCTION_CHARGES_FAMILLE.plafondAnnuel)} DH
+              </span>
             </div>
           </FadeIn>
         </div>
@@ -821,40 +833,16 @@ function AutresMesuresSection() {
         <FadeIn>
           <div className="flex items-center justify-center gap-3 mb-3">
             <span className="w-8 h-0.5 bg-cta rounded-full" aria-hidden="true" />
-            <p className="text-xs font-bold text-cta uppercase tracking-widest">Autres mesures de la réforme</p>
+            <p className="text-xs font-bold text-cta uppercase tracking-widest">Autre mesure de la réforme</p>
             <span className="w-8 h-0.5 bg-cta rounded-full" aria-hidden="true" />
           </div>
           <h2 className="text-2xl sm:text-3xl font-bold text-primary text-center mb-10">
-            Deux mesures supplémentaires <span className="text-cta">à connaître.</span>
+            Une mesure supplémentaire <span className="text-cta">à connaître.</span>
           </h2>
         </FadeIn>
 
-        <div className="grid sm:grid-cols-2 gap-5">
+        <div className="max-w-xl mx-auto">
           <FadeIn delay={0}>
-            <div className="relative overflow-hidden card-hover bg-white rounded-2xl border border-slate-100 shadow-lg shadow-slate-200/70 h-full p-6 sm:p-7">
-              <div
-                aria-hidden="true"
-                className="absolute -bottom-8 -right-8 w-28 h-28 rounded-full pointer-events-none"
-                style={{ background: "radial-gradient(circle, rgba(56,189,248,.16) 0%, transparent 70%)" }}
-              />
-              <div className="relative flex items-start gap-4">
-                <span className="shrink-0 w-12 h-12 rounded-2xl bg-accent/10 flex items-center justify-center">
-                  <Users size={22} className="text-cta" aria-hidden="true" />
-                </span>
-                <div>
-                  <h3 className="font-bold text-primary text-base sm:text-lg mb-2">Réduction pour charges de famille</h3>
-                  <p className="text-sm text-secondary leading-relaxed">
-                    Chaque personne à charge éligible ouvre droit à une réduction d&apos;impôt de{" "}
-                    <span className="font-bold text-cta">{REDUCTION_CHARGES_FAMILLE.montantParPersonne} DH par an</span>,
-                    dans la limite d&apos;un plafond annuel de{" "}
-                    <span className="font-bold text-cta">{formatNumber(REDUCTION_CHARGES_FAMILLE.plafondAnnuel)} DH</span>.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </FadeIn>
-
-          <FadeIn delay={0.1}>
             <div className="relative overflow-hidden card-hover bg-white rounded-2xl border border-slate-100 shadow-lg shadow-slate-200/70 h-full p-6 sm:p-7">
               <div
                 aria-hidden="true"

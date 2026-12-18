@@ -81,6 +81,7 @@ export const FRAIS_REMBOURSES = {
 
 // Réduction d'IR pour charges de famille — par an et par personne à charge éligible
 export const REDUCTION_CHARGES_FAMILLE = {
+  avantMontantParPersonne: 600,
   montantParPersonne: 700,
   plafondAnnuel: 4_200,
 };
