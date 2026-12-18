@@ -75,8 +75,6 @@ type FormFields = {
   fonction: string;
   entreprise: string;
   nombreBasesDonnees: string;
-  dateSouhaitee: string;
-  creneauSouhaite: string;
   consentement: boolean;
   website: string; // honeypot
 };
@@ -84,32 +82,6 @@ type FormFields = {
 function isMoroccanPhone(phone: string) {
   const clean = phone.replace(/[\s.-]/g, "");
   return /^(0[5-7]\d{8}|\+212[5-7]\d{8})$/.test(clean);
-}
-
-// Créneaux proposés (heure de Casablanca, hors pause déjeuner).
-const CRENEAUX_HORAIRES = [
-  "09h00 – 10h00",
-  "10h00 – 11h00",
-  "11h00 – 12h00",
-  "14h00 – 15h00",
-  "15h00 – 16h00",
-  "16h00 – 17h00",
-  "17h00 – 18h00",
-];
-
-/** Premier jour ouvré (lundi-vendredi) à partir de demain, au format yyyy-mm-dd pour l'input date. */
-function firstBusinessDayIso() {
-  const d = new Date();
-  d.setDate(d.getDate() + 1);
-  while (d.getDay() === 0 || d.getDay() === 6) d.setDate(d.getDate() + 1);
-  return d.toISOString().slice(0, 10);
-}
-
-/** true si la date (yyyy-mm-dd) tombe un samedi ou un dimanche. */
-function isWeekend(dateStr: string) {
-  if (!dateStr) return false;
-  const day = new Date(`${dateStr}T00:00:00`).getDay();
-  return day === 0 || day === 6;
 }
 
 type Ir2027ContextValue = {
@@ -1086,57 +1058,6 @@ function ContactForm({ id }: { id?: string }) {
           className={fieldClass}
         />
 
-        <div className="rounded-xl border border-slate-200 bg-bg/60 p-3.5">
-          <p className="flex items-center gap-2 text-xs font-bold text-primary mb-2.5">
-            <Calendar size={14} className="text-cta shrink-0" aria-hidden="true" />
-            Réservez un créneau d&apos;échange (optionnel)
-          </p>
-          <div className="grid sm:grid-cols-2 gap-3">
-            <div>
-              <label htmlFor="date-souhaitee-ir2027" className="block text-[11px] font-semibold text-secondary mb-1">
-                Date souhaitée
-              </label>
-              <div className="relative">
-                <input
-                  id="date-souhaitee-ir2027"
-                  type="date"
-                  value={form.dateSouhaitee}
-                  min={firstBusinessDayIso()}
-                  onChange={(e) => setField("dateSouhaitee", e.target.value)}
-                  className={`${fieldClass} peer block ${form.dateSouhaitee ? "" : "text-transparent focus:text-primary"}`}
-                />
-                {/* Repli visuel pour les navigateurs (Safari iOS notamment) qui n'affichent aucun
-                    indice de format sur un champ date vide : masqué dès que l'utilisateur saisit
-                    une valeur ou donne le focus au champ. */}
-                {!form.dateSouhaitee && (
-                  <span className="absolute inset-y-0 left-3.5 flex items-center text-sm text-slate-400 pointer-events-none peer-focus:hidden">
-                    jj / mm / aaaa
-                  </span>
-                )}
-              </div>
-            </div>
-            <div>
-              <label htmlFor="creneau-souhaite-ir2027" className="block text-[11px] font-semibold text-secondary mb-1">
-                Créneau horaire
-              </label>
-              <select
-                id="creneau-souhaite-ir2027"
-                value={form.creneauSouhaite}
-                onChange={(e) => setField("creneauSouhaite", e.target.value)}
-                className={`${fieldClass} block`}
-              >
-                <option value="">Choisir un créneau</option>
-                {CRENEAUX_HORAIRES.map((c) => (
-                  <option key={c} value={c}>{c}</option>
-                ))}
-              </select>
-            </div>
-          </div>
-          <p className="text-[11px] text-secondary mt-2">
-            Du lundi au vendredi. Un consultant confirme le créneau par téléphone ou email.
-          </p>
-        </div>
-
         <label className="flex items-start gap-2.5 pt-1 cursor-pointer">
           <input
             type="checkbox" required checked={form.consentement}
@@ -1422,7 +1343,7 @@ export default function Ir2027Client() {
 
   const [form, setForm] = useState<FormFields>({
     nom: "", telephone: "", email: "", fonction: "", entreprise: "", nombreBasesDonnees: "",
-    dateSouhaitee: "", creneauSouhaite: "", consentement: false, website: "",
+    consentement: false, website: "",
   });
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
@@ -1460,14 +1381,6 @@ export default function Ir2027Client() {
     }
     if (!isMoroccanPhone(form.telephone)) {
       setErrorMsg("Merci d'indiquer un numéro marocain valide (06, 07, 05 ou +212).");
-      return;
-    }
-    if (isWeekend(form.dateSouhaitee)) {
-      setErrorMsg("Merci de choisir une date en semaine (du lundi au vendredi).");
-      return;
-    }
-    if (form.dateSouhaitee && !form.creneauSouhaite) {
-      setErrorMsg("Merci de choisir un créneau horaire pour la date sélectionnée.");
       return;
     }
     if (!form.consentement) {
