@@ -213,7 +213,7 @@ const heroTrustItems = [
 const HERO_BG_DESKTOP =
   "https://res.cloudinary.com/dmutnjgp8/image/upload/v1797608192/R%C3%A9forme_de_l_IR_2027___trois_changements_cl%C3%A9s_ymibmq.webp";
 const HERO_BG_MOBILE =
-  "https://res.cloudinary.com/dmutnjgp8/image/upload/v1797354019/R%C3%A9forme_de_l_IR_2027___votre_paie_%C3%A9volue_Thales_Informatique_rdf2mc.webp";
+  "https://res.cloudinary.com/dmutnjgp8/image/upload/v1797610313/R%C3%A9forme_de_l_IR_2027___votre_paie_%C3%A9volue_1_j559wk.webp";
 
 function Hero() {
   const { scrollToForm } = useIr2027();
