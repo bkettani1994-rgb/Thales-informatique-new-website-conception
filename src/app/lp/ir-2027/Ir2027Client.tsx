@@ -1235,7 +1235,7 @@ function LpFooter() {
             <img
               src="https://res.cloudinary.com/dmutnjgp8/image/upload/v1780666585/thales_logo_blanc_petit_abarsy.png"
               alt="Thalès Informatique"
-              className="h-9 w-auto mb-4"
+              className="h-11 w-auto mb-4"
             />
             <p className="text-white/60 text-xs leading-relaxed mb-4 max-w-[240px]">
               Votre partenaire de confiance pour la transformation digitale des entreprises, depuis plus de 30 ans.
@@ -1426,9 +1426,9 @@ export default function Ir2027Client() {
               <img
                 src="https://res.cloudinary.com/dmutnjgp8/image/upload/v1780666585/thales_logo_bleu_petit_bjyxww.png"
                 alt="Thalès Informatique"
-                width={149}
-                height={32}
-                className="h-8 w-auto"
+                width={186}
+                height={40}
+                className="h-10 w-auto"
               />
             </Link>
 
