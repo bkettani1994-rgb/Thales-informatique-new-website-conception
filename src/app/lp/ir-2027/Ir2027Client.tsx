@@ -1053,7 +1053,7 @@ function ContactForm({ id }: { id?: string }) {
         </div>
 
         <input
-          type="number" min="1" placeholder="Nombre de bases de données (optionnel)" value={form.nombreBasesDonnees}
+          type="number" min="1" placeholder="Nombre de bases de données *" required value={form.nombreBasesDonnees}
           onChange={(e) => setField("nombreBasesDonnees", e.target.value)}
           className={fieldClass}
         />
@@ -1377,6 +1377,10 @@ export default function Ir2027Client() {
     }
     if (!form.fonction.trim()) {
       setErrorMsg("Merci d'indiquer votre fonction.");
+      return;
+    }
+    if (!form.nombreBasesDonnees.trim() || Number(form.nombreBasesDonnees) < 1) {
+      setErrorMsg("Merci d'indiquer le nombre de bases de données.");
       return;
     }
     if (!isMoroccanPhone(form.telephone)) {
