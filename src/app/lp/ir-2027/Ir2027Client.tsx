@@ -979,14 +979,15 @@ function AccompagnementSection() {
         </div>
 
         <FadeIn delay={0.2}>
-          <div className="flex flex-col sm:flex-row sm:flex-nowrap sm:overflow-x-auto items-center sm:justify-center gap-6 sm:gap-x-1.5 sm:gap-y-0 bg-white rounded-2xl border border-slate-200 px-6 py-6">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 bg-white rounded-2xl border border-slate-200 px-6 py-6">
             {proofStats.map((s) => (
-              <div key={s.label} className="flex items-center gap-3 sm:gap-1 sm:shrink-0">
-                <span className="w-12 h-12 sm:w-7 sm:h-7 rounded-xl bg-cta/10 flex items-center justify-center shrink-0">
-                  <s.icon className="w-[18px] h-[18px] sm:w-3 sm:h-3 text-cta" aria-hidden="true" />
+              <div key={s.label} className="flex flex-col items-center text-center gap-2">
+                <span className="w-12 h-12 rounded-xl bg-cta/10 flex items-center justify-center shrink-0">
+                  <s.icon size={20} className="text-cta" aria-hidden="true" />
                 </span>
-                <p className="text-base sm:text-[10px] font-bold text-primary text-left sm:whitespace-nowrap">
-                  {s.value} <span className="font-normal text-secondary block sm:inline">{s.label}</span>
+                <p className="text-sm leading-snug">
+                  <span className="block font-bold text-primary">{s.value}</span>
+                  <span className="block font-normal text-secondary">{s.label}</span>
                 </p>
               </div>
             ))}
